@@ -41,6 +41,11 @@ public class RawTableReader extends TableReader {
    */
   private int nextCh = SOL;
 
+  /**
+   * Sentinel meaning "start of line": the initial state of {@link #nextCh}, before any line of
+   * the table data file has been read. It is deliberately distinct from -1 (end of file), so a
+   * reader that has not started is never mistaken for one whose data is exhausted.
+   */
   private static final int SOL = -10;
 
   private static final int READ_BUFFER_SIZE = 8192;
@@ -56,10 +61,11 @@ public class RawTableReader extends TableReader {
    * @param label The label.
    * @param location The location of the table within the metadata definition
    * @param readEntireFile Set to 'true' to read in entire data file.
-   * @throws Exception If table offset is null.
+   * @throws InvalidTableException if the table offset is null or the table is invalid
+   * @throws IOException if the data file cannot be read
    */
   public RawTableReader(Object table, URL dataFile, URL label, DataObjectLocation location,
-      boolean readEntireFile) throws Exception {
+      boolean readEntireFile) throws InvalidTableException, IOException {
     super(table, dataFile, false, readEntireFile);
     this.dataFile = dataFile;
     this.label = label;
@@ -74,10 +80,11 @@ public class RawTableReader extends TableReader {
    * @param location The location of the table within the metadata definition
    * @param readEntireFile Set to 'true' to read in entire data file.
    * @param keepQuotationsFlag Flag to optionally preserve the leading and trailing quotes.
-   * @throws Exception If table offset is null.
+   * @throws InvalidTableException if the table offset is null or the table is invalid
+   * @throws IOException if the data file cannot be read
    */
   public RawTableReader(Object table, URL dataFile, URL label, DataObjectLocation location,
-      boolean readEntireFile, boolean keepQuotationsFlag) throws Exception {
+      boolean readEntireFile, boolean keepQuotationsFlag) throws InvalidTableException, IOException {
     super(table, dataFile, location, false, readEntireFile, keepQuotationsFlag);
     this.dataFile = dataFile;
     this.label = label;
@@ -94,18 +101,19 @@ public class RawTableReader extends TableReader {
    * @param keepQuotationsFlag Flag to optionally preserve the leading and trailing quotes.
    * @param fileChannel file channel stream used for ByteWideFileAccessor
    * @param inputStream input stream of the file used for CSVReader
-   * @throws Exception If table offset is null.
+   * @throws InvalidTableException if the table offset is null or the table is invalid
+   * @throws IOException if the data file cannot be read
    */
   public RawTableReader(Object table, URL dataFile, URL label, DataObjectLocation location,
       boolean readEntireFile, boolean keepQuotationsFlag, RandomAccessFile raf,
-      InputStream inputStream) throws Exception {
+      InputStream inputStream) throws InvalidTableException, IOException {
     super(table, dataFile, location, false, readEntireFile, keepQuotationsFlag, raf, inputStream);
     this.dataFile = dataFile;
     this.label = label;
   }
 
   public RawTableReader(Object table, URL dataFile, DataObjectLocation location, boolean checkSize)
-      throws InvalidTableException, Exception {
+      throws InvalidTableException, IOException {
     this(table, dataFile, null, location, checkSize, true);
   }
 

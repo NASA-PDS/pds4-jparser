@@ -30,32 +30,40 @@
 
 package gov.nasa.pds.objectAccess;
 
+import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** Utility class for managing files. */
 class ArchiveLocator {
 
+  private static final Logger LOGGER = LoggerFactory.getLogger(ArchiveLocator.class);
+
   static final String SEP = System.getProperty("file.separator");
 
   public static String resolveDataItemLocation(String root, String relativeFilename)
-      throws Exception {
+      throws FileNotFoundException {
     String srFile = root + "/" + relativeFilename;
     String fn = srFile.replace('\\', SEP.charAt(0));
     return verifyFileExistsOnPlatform(fn);
   }
 
-  public static String getSubpath(String relativeFilename) throws Exception {
+  public static String getSubpath(String relativeFilename) {
     String normalizedFn = relativeFilename.replace('\\', SEP.charAt(0));
     int idx = normalizedFn.lastIndexOf(SEP.charAt(0));
     return idx < 0 ? null : relativeFilename.substring(0, idx);
   }
 
-  public static String verifyFileExistsOnPlatform(String fname) throws Exception {
-    try {
-      new FileReader(fname);
-    } catch (Exception e) {
-      System.out.println("File does not exist: " + fname);
-      throw new Exception(e); // FileNotFoundException would need to be serialized
+  public static String verifyFileExistsOnPlatform(String fname) throws FileNotFoundException {
+    try (FileReader reader = new FileReader(fname)) {
+      LOGGER.debug("Verified file exists: {}", fname);
+    } catch (FileNotFoundException e) {
+      LOGGER.error("File does not exist: {}", fname);
+      throw e;
+    } catch (IOException e) {
+      LOGGER.warn("Could not close file {} after verifying it exists", fname, e);
     }
     return fname;
   }

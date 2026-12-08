@@ -267,7 +267,7 @@ public class ThreeDImageExporter extends ImageExporter implements Exporter<Array
     try {
       rawDataType =
           Enum.valueOf(NumericDataType.class, array3dImage.getElementArray().getDataType());
-    } catch (Exception e) {
+    } catch (IllegalArgumentException | NullPointerException e) {
       logger.error("Array data type is not valid, null, or unsupported", e);
       throw new IllegalArgumentException("Array data type is not valid, null, or unsupported");
     }
@@ -599,7 +599,7 @@ public class ThreeDImageExporter extends ImageExporter implements Exporter<Array
     } else {
       String message = "Unsupported label type: " + type;
       logger.error(message);
-      throw new Exception(message);
+      throw new LabelContentException(message);
     }
   }
 
