@@ -214,7 +214,8 @@ public class ObjectAccess implements ObjectProvider {
     } catch (IOException io) {
       LOGGER.error("Failed to load the product from the label.", io);
       throw new ParseException("Unable to parse the product label", io);
-    } catch (Exception e) {
+    } catch (ClassCastException | IllegalArgumentException e) {
+      // The label root element is not the requested product class, or the label is unusable.
       throw new ParseException("Error while parsing the product label", e);
     }
   }
@@ -256,7 +257,7 @@ public class ObjectAccess implements ObjectProvider {
 
   @Override
   public void setObservationalProduct(String relativeXmlFilePath, ProductObservational product)
-      throws Exception {
+      throws JAXBException, IOException {
     setObservationalProduct(relativeXmlFilePath, product, null);
   }
 
@@ -272,11 +273,12 @@ public class ObjectAccess implements ObjectProvider {
    *
    * @param labelContext A context to use when creating the XML file. Can be set to null.
    *
-   * @throws Exception If there was an error creating the XML file.
+   * @throws JAXBException If the product could not be marshalled to XML.
+   * @throws IOException If the XML file could not be written.
    */
   @Override
   public void setObservationalProduct(String relativeXmlFilePath, ProductObservational product,
-      XMLLabelContext labelContext) throws Exception {
+      XMLLabelContext labelContext) throws JAXBException, IOException {
     try {
       Marshaller m = fetchJAXBContext().createMarshaller();
       m.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);
@@ -297,7 +299,7 @@ public class ObjectAccess implements ObjectProvider {
           conn.setDoOutput(true);
           os = conn.getOutputStream();
           m.marshal(product, os);
-        } catch (Exception e) {
+        } catch (IOException | JAXBException e) {
           LOGGER.error("Failed to set the product observational.", e);
           e.printStackTrace();
           throw e;

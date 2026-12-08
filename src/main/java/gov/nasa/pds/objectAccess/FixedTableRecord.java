@@ -45,6 +45,8 @@ import gov.nasa.pds.label.object.RecordLocation;
 import gov.nasa.pds.label.object.TableRecord;
 import gov.nasa.pds.objectAccess.table.DefaultFieldAdapter;
 import gov.nasa.pds.objectAccess.table.DelimiterType;
+import gov.nasa.pds.objectAccess.table.FieldIndexOutOfRangeException;
+import gov.nasa.pds.objectAccess.table.InvalidFieldException;
 
 /**
  * Implements a fixed-width table record.
@@ -132,7 +134,7 @@ public class FixedTableRecord implements TableRecord {
     if (value.equals("false") || value.equals("0")) {
       return false;
     } else {
-      throw new IllegalArgumentException("Field value is not a valid boolean (" + value + ")");
+      throw new InvalidFieldException("Field value is not a valid boolean (" + value + ")");
     }
   }
 
@@ -384,7 +386,7 @@ public class FixedTableRecord implements TableRecord {
     if (index <= 0 || index > fields.length) {
       String msg = "The index is out of range (1 to " + fields.length + ").";
       LOGGER.error(msg);
-      throw new ArrayIndexOutOfBoundsException(msg);
+      throw new FieldIndexOutOfRangeException(msg);
     }
 
     return fields[index - 1];
@@ -394,7 +396,7 @@ public class FixedTableRecord implements TableRecord {
     if (!this.fieldMap.containsKey(name)) {
       String msg = "'" + name + "' is not a valid field name.";
       LOGGER.error(msg);
-      throw new IllegalArgumentException(msg);
+      throw new InvalidFieldException(msg);
     }
   }
 
