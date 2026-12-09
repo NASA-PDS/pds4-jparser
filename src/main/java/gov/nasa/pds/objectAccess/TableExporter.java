@@ -40,6 +40,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
@@ -82,9 +83,12 @@ public class TableExporter extends ObjectExporter implements Exporter<Object> {
    *
    * @param label the label file
    * @param fileAreaIndex the index of the observational file area to be used by this exporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  TableExporter(File label, int fileAreaIndex) throws Exception {
+  TableExporter(File label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     this(label.toURI().toURL(), fileAreaIndex);
   }
 
@@ -98,9 +102,12 @@ public class TableExporter extends ObjectExporter implements Exporter<Object> {
    * 
    * @param label the label file
    * @param fileAreaIndex the index of the observational file area to be used by this exporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  TableExporter(URL label, int fileAreaIndex) throws Exception {
+  TableExporter(URL label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     super(label, fileAreaIndex);
     setDecoder(US_ASCII);
     setEncoder(US_ASCII);

@@ -38,6 +38,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.RandomAccessFile;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
@@ -351,7 +352,7 @@ public class TableReader implements Closeable {
     return linesInBuffer;
   }
 
-  private long countRecordsForTextTable(URL dataFile) throws Exception {
+  private long countRecordsForTextTable(URL dataFile) throws IOException, URISyntaxException {
     // Count the number of records for a text file of any size. The traditional BufferReader cannot
     // handle files larger than 2GB.
     long numRecordsForTextTable = 0;
@@ -385,7 +386,8 @@ public class TableReader implements Closeable {
     return (numRecordsForTextTable);
   }
 
-  private long countRecordsForTableAdapterType(URL dataFile, long offset) throws Exception {
+  private long countRecordsForTableAdapterType(URL dataFile, long offset)
+      throws IOException, URISyntaxException {
     // For TableCharacter, we have to rely on the size of each record and the file size to calculate
     // the number
     // of records thus not having to read through the entire file.
@@ -426,9 +428,16 @@ public class TableReader implements Closeable {
   }
 
   /**
+   * @param dataFile the data file containing the table
+   * @param table the table object
    * @return the size of record (i.e. number of lines)
+   * @throws IOException if there is an error reading the data file
+   * @throws URISyntaxException if the data file URL is not a valid URI
+   * @throws InvalidTableException if the table is not valid
+   * @throws NullPointerException if the table offset is null
    */
-  public long getRecordSize(URL dataFile, Object table) throws Exception {
+  public long getRecordSize(URL dataFile, Object table)
+      throws IOException, URISyntaxException, InvalidTableException {
     adapter = AdapterFactory.INSTANCE.getTableAdapter(table);
     InputStream is = Utility.openConnection(dataFile.openConnection());
 

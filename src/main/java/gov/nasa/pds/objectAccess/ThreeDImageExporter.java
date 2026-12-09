@@ -43,6 +43,7 @@ import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Iterator;
 import java.util.List;
@@ -110,11 +111,11 @@ public class ThreeDImageExporter extends ImageExporter implements Exporter<Array
 
   }
 
-  ThreeDImageExporter(File label, int fileAreaIndex) throws Exception {
+  ThreeDImageExporter(File label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     this(label.toURI().toURL(), fileAreaIndex);
   }
 
-  ThreeDImageExporter(URL label, int fileAreaIndex) throws Exception {
+  ThreeDImageExporter(URL label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     super(label, fileAreaIndex);
   }
 
@@ -193,8 +194,8 @@ public class ThreeDImageExporter extends ImageExporter implements Exporter<Array
     if (exportType.equals("VICAR") || exportType.equalsIgnoreCase("PDS3")) {
       try {
         writeLabel(outputStream, getExportType());
-      } catch (Exception e) {
-        // Caught by method
+      } catch (IOException | LabelContentException e) {
+        logger.warn("Unable to write the " + getExportType() + " label", e);
       }
     }
     // ImageIO write
@@ -482,11 +483,11 @@ public class ThreeDImageExporter extends ImageExporter implements Exporter<Array
         } // end for bands
       }
       // System.out.println("countBytes = " + countBytes);
-    } catch (Exception e) {
+    } catch (IOException e) {
       String m = "EOF at byte number: " + countBytes + "inputFile: " + inputStream;
       logger.error(m, e);
       e.printStackTrace();
-      throw new IOException(m);
+      throw new IOException(m, e);
     } finally {
       if (si != null) {
         try {
@@ -557,13 +558,11 @@ public class ThreeDImageExporter extends ImageExporter implements Exporter<Array
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
-    } catch (Exception e) {
-      e.printStackTrace();
     }
   }
 
   private void writeLabel(OutputStream outputStream, String type)
-      throws AlreadyOpenException, IOException, Exception {
+      throws IOException, LabelContentException {
     if (type.equalsIgnoreCase("VICAR")) {
       VicarSystemLabelGenerator labelGenerator = new VicarSystemLabelGenerator();
       int cols = 0, rows = 0, bands = 1;
