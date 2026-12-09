@@ -15,13 +15,13 @@ import gov.nasa.arc.pds.xml.generated.ProductObservational;
  */
 public class XxeProtectionTest {
 
-  private static final String SECRET = "XXE_SECRET_MARKER_12345";
+  private static final String CANARY = "XXE_CANARY_MARKER_12345";
 
   @Test
   public void testExternalEntityIsNotResolved() throws IOException {
     Path dir = Files.createTempDirectory("xxe-test");
     Path secret = dir.resolve("secret.txt");
-    Files.write(secret, SECRET.getBytes(StandardCharsets.UTF_8));
+    Files.write(secret, CANARY.getBytes(StandardCharsets.UTF_8));
 
     String label = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         + "<!DOCTYPE Product_Observational [<!ENTITY xxe SYSTEM \"" + secret.toUri() + "\">]>\n"
@@ -47,7 +47,7 @@ public class XxeProtectionTest {
         // Rejecting the label is acceptable; the entity must simply not be resolved.
         content = "";
       }
-      assertFalse(content.contains(SECRET), "External entity content must not be resolved");
+      assertFalse(content.contains(CANARY), "External entity content must not be resolved");
     } catch (java.net.URISyntaxException e) {
       throw new IOException(e);
     } finally {
