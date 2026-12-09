@@ -44,6 +44,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamReader;
+import org.xml.sax.InputSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
@@ -116,7 +118,7 @@ public class ObjectAccess implements ObjectProvider {
   private static JAXBContext context = null;
   private String archiveRoot;
   private URL root;
-  private final XMLInputFactory xif = XMLInputFactory.newInstance();
+  private final XMLInputFactory xif = createSecureXMLInputFactory();
   private XMLLabelContext labelContext;
 
   /**
@@ -174,6 +176,19 @@ public class ObjectAccess implements ObjectProvider {
     this.labelContext = new XMLLabelContext();
   }
 
+  /**
+   * Creates an XML input factory that does not process DTDs or resolve external entities, which
+   * protects against XML external entity (XXE) attacks. PDS4 labels reference schemas through
+   * xml-model processing instructions and xsi:schemaLocation, neither of which requires DTD or
+   * external entity support.
+   */
+  private static XMLInputFactory createSecureXMLInputFactory() {
+    XMLInputFactory factory = XMLInputFactory.newInstance();
+    factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+    factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
+    return factory;
+  }
+
   private static JAXBContext getJAXBContext(String pkgName) throws JAXBException {
     ClassLoader currentLoader = Thread.currentThread().getContextClassLoader();
     if (!(currentLoader instanceof WorkaroundClassLoader)) {
@@ -207,7 +222,18 @@ public class ObjectAccess implements ObjectProvider {
 
       Unmarshaller u = fetchJAXBContext().createUnmarshaller();
       u.setEventHandler(new LenientEventHandler());
-      return productClass.cast(u.unmarshal(Utility.openConnection(label)));
+      InputSource source = Utility.openConnection(label);
+      try (InputStream labelStream = source.getByteStream()) {
+        XMLStreamReader reader = xif.createXMLStreamReader(labelStream, null);
+        try {
+          return productClass.cast(u.unmarshal(reader));
+        } finally {
+          reader.close();
+        }
+      }
+    } catch (XMLStreamException xe) {
+      LOGGER.error("Failed to load the product from the label.", xe);
+      throw new ParseException("Unable to parse the product label", xe);
     } catch (JAXBException je) {
       LOGGER.error("Failed to load the product from the label.", je);
       throw new ParseException("Unable to parse the product label", je);
