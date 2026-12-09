@@ -55,6 +55,7 @@ import gov.nasa.arc.pds.xml.generated.TableDelimited;
 import gov.nasa.pds.label.object.FieldDescription;
 import gov.nasa.pds.label.object.TableRecord;
 import gov.nasa.pds.objectAccess.ExporterFactory;
+import gov.nasa.pds.objectAccess.InvalidTableException;
 import gov.nasa.pds.objectAccess.ObjectAccess;
 import gov.nasa.pds.objectAccess.ObjectProvider;
 import gov.nasa.pds.objectAccess.TableReader;
@@ -252,7 +253,7 @@ public class ExtractTable {
         TableReader reader = null;
         try {
           reader = ExporterFactory.getTableReader(obj, dataFile);
-        } catch (Exception ex) {
+        } catch (IOException | InvalidTableException ex) {
           System.err.println("Cannot create a table reader for the table: " + ex.getMessage());
           ex.printStackTrace();
           out.close();

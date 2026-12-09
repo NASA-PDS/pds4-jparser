@@ -45,6 +45,7 @@ import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -115,11 +116,11 @@ public class ThreeDSpectrumExporter extends ImageExporter implements Exporter<Ar
         new ArrayList<>(Arrays.asList(new Integer(1), new Integer(1), new Integer(1)));
   }
 
-  ThreeDSpectrumExporter(File label, int fileAreaIndex) throws Exception {
+  ThreeDSpectrumExporter(File label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     this(label.toURI().toURL(), fileAreaIndex);
   }
 
-  ThreeDSpectrumExporter(URL label, int fileAreaIndex) throws Exception {
+  ThreeDSpectrumExporter(URL label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     super(label, fileAreaIndex);
     selectedBands =
         new ArrayList<>(Arrays.asList(new Integer(1), new Integer(1), new Integer(1)));
@@ -204,8 +205,8 @@ public class ThreeDSpectrumExporter extends ImageExporter implements Exporter<Ar
     if (exportType.equals("VICAR") || exportType.equalsIgnoreCase("PDS3")) {
       try {
         writeLabel(outputStream, getExportType());
-      } catch (Exception e) {
-        // Caught by method
+      } catch (IOException | LabelContentException e) {
+        logger.warn("Unable to write the " + getExportType() + " label", e);
       }
     }
     // ImageIO write
@@ -438,10 +439,10 @@ public class ThreeDSpectrumExporter extends ImageExporter implements Exporter<Ar
         }
         b++;
       }
-    } catch (Exception e) {
+    } catch (IOException e) {
       String m = "EOF at byte number: " + countBytes + " inputFile: " + inputStream;
       logger.error(m, e);
-      throw new IOException(m);
+      throw new IOException(m, e);
     } finally {
       if (si != null) {
         try {
@@ -503,7 +504,7 @@ public class ThreeDSpectrumExporter extends ImageExporter implements Exporter<Ar
   }
 
   private void writeLabel(OutputStream outputStream, String type)
-      throws AlreadyOpenException, IOException, Exception {
+      throws IOException, LabelContentException {
     if (type.equalsIgnoreCase("VICAR")) {
       VicarSystemLabelGenerator labelGenerator = new VicarSystemLabelGenerator();
       int cols = 0, rows = 0, bands = 1;

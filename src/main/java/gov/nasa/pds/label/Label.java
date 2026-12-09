@@ -223,9 +223,10 @@ public class Label {
    * Gets the data objects represented by the label.
    *
    * @return a list of data objects
-   * @throws Exception if there is an error accessing the objects in the product
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  public List<DataObject> getObjects() throws Exception {
+  public List<DataObject> getObjects() throws IOException, URISyntaxException {
     return getObjects(DataObject.class);
   }
 
@@ -235,10 +236,11 @@ public class Label {
    * @param <T> the class of the objects desired
    * @param clazz the class object of the object class
    * @return a list of data objects
-   * @throws Exception if there is an error accessing the objects in the product
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
   @SuppressWarnings("unchecked")
-  public <T extends DataObject> List<T> getObjects(Class<T> clazz) throws Exception {
+  public <T extends DataObject> List<T> getObjects(Class<T> clazz) throws IOException, URISyntaxException {
     // Find the subset of all objects that matches given class.
     List<DataObject> subset = new ArrayList<>();
 
@@ -252,7 +254,7 @@ public class Label {
   }
 
 
-  private List<DataObject> getDataObjects(Product product) throws Exception {
+  private List<DataObject> getDataObjects(Product product) throws IOException, URISyntaxException {
     if (product instanceof ProductAIP) {
       return getDataObjects((ProductAIP) product);
     } else if (product instanceof ProductAncillary) {
@@ -297,9 +299,10 @@ public class Label {
    *
    * @param product Product_AIP label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductAIP product) throws Exception {
+  private List<DataObject> getDataObjects(ProductAIP product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     for (InformationPackageComponent comp : product.getInformationPackageComponents()) {
@@ -317,9 +320,10 @@ public class Label {
    *
    * @param product Product_Ancillary label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductAncillary product) throws Exception {
+  private List<DataObject> getDataObjects(ProductAncillary product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     int fileAreaIndex = 0;
@@ -341,9 +345,10 @@ public class Label {
    *
    * @param product Product_Browse label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductBrowse product) throws Exception {
+  private List<DataObject> getDataObjects(ProductBrowse product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     int fileAreaIndex = 0;
@@ -365,9 +370,10 @@ public class Label {
    *
    * @param product Product_Collection label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductCollection product) throws Exception {
+  private List<DataObject> getDataObjects(ProductCollection product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     FileAreaInventory fileArea = product.getFileAreaInventory();
@@ -381,9 +387,10 @@ public class Label {
    *
    * @param product Product_File_Repository label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductFileRepository product) throws Exception {
+  private List<DataObject> getDataObjects(ProductFileRepository product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     FileAreaBinary fileArea = product.getFileAreaBinary();
@@ -401,9 +408,10 @@ public class Label {
    *
    * @param product Product_File_Text label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductFileText product) throws Exception {
+  private List<DataObject> getDataObjects(ProductFileText product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     FileAreaText fileArea = product.getFileAreaText();
@@ -418,9 +426,10 @@ public class Label {
    *
    * @param product Product_Metadata_Supplemental label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductMetadataSupplemental product) throws Exception {
+  private List<DataObject> getDataObjects(ProductMetadataSupplemental product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     FileAreaMetadata fileArea = product.getFileAreaMetadata();
@@ -445,9 +454,10 @@ public class Label {
    *
    * @param product Product_Native label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductNative product) throws Exception {
+  private List<DataObject> getDataObjects(ProductNative product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     int fileAreaIndex = 0;
@@ -469,9 +479,10 @@ public class Label {
    *
    * @param product Product_Observational label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductObservational product) throws Exception {
+  private List<DataObject> getDataObjects(ProductObservational product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     int fileAreaIndex = 0;
@@ -517,9 +528,10 @@ public class Label {
    *
    * @param product Product_Service label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductService product) throws Exception {
+  private List<DataObject> getDataObjects(ProductService product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     int fileAreaIndex = 0;
@@ -541,9 +553,10 @@ public class Label {
    *
    * @param product Product_SIP label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductSIP product) throws Exception {
+  private List<DataObject> getDataObjects(ProductSIP product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     for (InformationPackageComponent comp : product.getInformationPackageComponents()) {
@@ -561,9 +574,10 @@ public class Label {
    *
    * @param product Product_SIP_Deep_Archive label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductSIPDeepArchive product) throws Exception {
+  private List<DataObject> getDataObjects(ProductSIPDeepArchive product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     FileAreaSIPDeepArchive fileArea =
@@ -580,9 +594,10 @@ public class Label {
    *
    * @param product Product_SPICE_Kernel label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductSPICEKernel product) throws Exception {
+  private List<DataObject> getDataObjects(ProductSPICEKernel product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     FileAreaSPICEKernel fileArea = product.getFileAreaSPICEKernel();
@@ -597,9 +612,10 @@ public class Label {
    *
    * @param product Product_Thumbnail label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductThumbnail product) throws Exception {
+  private List<DataObject> getDataObjects(ProductThumbnail product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     FileAreaEncodedImage fileArea = product.getFileAreaEncodedImage();
@@ -614,9 +630,10 @@ public class Label {
    *
    * @param product Product_XML_Schema label
    * @return a list of data objects
-   * @throws Exception an exception
+   * @throws IOException if there is an error accessing a data file
+   * @throws URISyntaxException if a data file location is not a valid URI
    */
-  private List<DataObject> getDataObjects(ProductXMLSchema product) throws Exception {
+  private List<DataObject> getDataObjects(ProductXMLSchema product) throws IOException, URISyntaxException {
     List<DataObject> objects = new ArrayList<>();
 
     int dataObjectIndex = 0;
@@ -629,7 +646,7 @@ public class Label {
   }
 
   private void addObject(Collection<DataObject> objects, gov.nasa.arc.pds.xml.generated.File file,
-      ByteStream stream, DataObjectLocation location) throws Exception {
+      ByteStream stream, DataObjectLocation location) throws IOException, URISyntaxException {
     if (stream instanceof TableBinary) {
       objects.add(makeTable(file, (TableBinary) stream, location));
     } else if (stream instanceof TableCharacter) {
@@ -644,7 +661,7 @@ public class Label {
   }
 
   private DataObject makeTable(gov.nasa.arc.pds.xml.generated.File file, TableBinary table,
-      DataObjectLocation location) throws Exception {
+      DataObjectLocation location) throws IOException, URISyntaxException {
     BigInteger size =
         table.getRecords().multiply(table.getRecordBinary().getRecordLength().getValue());
     return new TableObject(parentDir, file, table, table.getOffset().getValue().longValueExact(),
@@ -652,7 +669,7 @@ public class Label {
   }
 
   private DataObject makeTable(gov.nasa.arc.pds.xml.generated.File file, TableCharacter table,
-      DataObjectLocation location) throws Exception {
+      DataObjectLocation location) throws IOException, URISyntaxException {
     BigInteger size =
         table.getRecords().multiply(table.getRecordCharacter().getRecordLength().getValue());
     return new TableObject(parentDir, file, table, table.getOffset().getValue().longValueExact(),
@@ -660,7 +677,7 @@ public class Label {
   }
 
   private DataObject makeTable(gov.nasa.arc.pds.xml.generated.File file, TableDelimited table,
-      DataObjectLocation location) throws Exception {
+      DataObjectLocation location) throws IOException, URISyntaxException {
     // The range for a delimited table must be the rest of the file past the offset position.
     long offset = 0;
     if (table.getOffset() != null) {
