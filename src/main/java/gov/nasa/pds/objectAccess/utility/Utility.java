@@ -31,6 +31,7 @@
 package gov.nasa.pds.objectAccess.utility;
 
 import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
@@ -125,7 +126,7 @@ public class Utility {
           SSLSocketFactory sf = test.getSSLSocketFactory();
           SSLSocketFactory d = HttpsURLConnection.getDefaultSSLSocketFactory();
           ((HttpsURLConnection) conn).setSSLSocketFactory(context.getSocketFactory());
-        } catch (Exception e) {
+        } catch (GeneralSecurityException e) {
           throw new IOException(e.getMessage());
         }
       }

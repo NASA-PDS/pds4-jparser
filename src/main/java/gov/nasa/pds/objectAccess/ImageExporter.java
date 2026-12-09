@@ -192,7 +192,7 @@ public abstract class ImageExporter extends ObjectExporter {
     } catch (IndexOutOfBoundsException e) {
       String message = "Label has no such ObservationalArea";
       logger.error(message);
-      throw new Exception(message);
+      throw new LabelContentException(message);
     }
     if (fileAreaIndex != -1) {
       try {
@@ -200,7 +200,7 @@ public abstract class ImageExporter extends ObjectExporter {
       } catch (IndexOutOfBoundsException e) {
         String message = "Label has no such ObservationalFileArea";
         logger.error(message);
-        throw new Exception(message);
+        throw new LabelContentException(message);
       }
     } else {
       for (FileAreaObservational fao : p.getFileAreaObservationals()) {
@@ -213,7 +213,7 @@ public abstract class ImageExporter extends ObjectExporter {
         String message =
             "Label has no such ObservationalFileArea with " + "data file name '" + dataFile + "'.";
         logger.error(message);
-        throw new Exception(message);
+        throw new LabelContentException(message);
       }
     }
   }

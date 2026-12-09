@@ -80,7 +80,7 @@ public class TableReader implements Closeable {
   private char delimitedChar = ',';
   protected DataObjectLocation dataObjectLocation = null;
 
-  public TableReader(Object table, File dataFile) throws Exception {
+  public TableReader(Object table, File dataFile) throws InvalidTableException, IOException {
     this(table, dataFile.toURI().toURL());
   }
 
@@ -93,22 +93,22 @@ public class TableReader implements Closeable {
    *
    * @throws NullPointerException if table offset is null
    */
-  public TableReader(Object table, URL dataFile) throws Exception {
+  public TableReader(Object table, URL dataFile) throws InvalidTableException, IOException {
     this(table, dataFile, true);
   }
 
   public TableReader(Object table, URL dataFile, boolean checkSize)
-      throws InvalidTableException, Exception {
+      throws InvalidTableException, IOException {
     this(table, dataFile, checkSize, false);
   }
 
   public TableReader(Object table, URL dataFile, boolean checkSize, boolean readEntireFile)
-      throws InvalidTableException, Exception {
+      throws InvalidTableException, IOException {
     this(table, dataFile, null, checkSize, readEntireFile, false);
   }
 
   public TableReader(Object table, URL dataFile, DataObjectLocation location, boolean checkSize,
-      boolean readEntireFile, boolean keepQuotationsFlag) throws InvalidTableException, Exception {
+      boolean readEntireFile, boolean keepQuotationsFlag) throws InvalidTableException, IOException {
     this(table, dataFile, location, checkSize, readEntireFile, keepQuotationsFlag, null, null);
   }
 
@@ -128,7 +128,7 @@ public class TableReader implements Closeable {
    */
   public TableReader(Object table, URL dataFile, DataObjectLocation location, boolean checkSize,
       boolean readEntireFile, boolean keepQuotationsFlag, RandomAccessFile raf,
-      InputStream inputStream) throws InvalidTableException, Exception {
+      InputStream inputStream) throws InvalidTableException, IOException {
     this.adapter = AdapterFactory.INSTANCE.getTableAdapter(table);
     this.dataObjectLocation = location;
 
@@ -250,7 +250,7 @@ public class TableReader implements Closeable {
       this.bufferedReader = new BufferedReader(new InputStreamReader(this.inputStream, "US-ASCII"));
       // skip 'index-1' lines
       // check this again
-      for (int i = 0; i < (index - 1); i++) {
+      for (long i = 0; i < (index - 1); i++) {
         this.bufferedReader.readLine();
       }
 
@@ -333,7 +333,7 @@ public class TableReader implements Closeable {
     return this.inputStream;
   }
 
-  private long parseBufferForLineCount(URL dataFile, byte[] bufferAsBytes) throws Exception {
+  private long parseBufferForLineCount(URL dataFile, byte[] bufferAsBytes) throws IOException {
     // Given a byte array, read through as if reading through a smaller file and count the lines.
     InputStream inputStream = new ByteArrayInputStream(bufferAsBytes);
     InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
@@ -344,9 +344,8 @@ public class TableReader implements Closeable {
       }
     } catch (IOException e) {
       LOGGER.error("Cannot count lines from file {} in parseBufferForLineCount() function",
-          dataFile);
-      e.printStackTrace();
-      throw new Exception(e.getMessage());
+          dataFile, e);
+      throw e;
     }
     LOGGER.debug("parseBufferForLineCount:linesInBuffer {}", linesInBuffer);
     return linesInBuffer;

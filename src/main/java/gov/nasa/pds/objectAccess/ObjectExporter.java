@@ -118,7 +118,7 @@ public abstract class ObjectExporter {
     } catch (IndexOutOfBoundsException e) {
       String message = "Label has no such ObservationalFileArea";
       logger.error(message);
-      throw new Exception(message);
+      throw new LabelContentException(message);
     }
   }
 
