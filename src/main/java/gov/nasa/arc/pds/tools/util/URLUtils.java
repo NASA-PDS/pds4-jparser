@@ -85,6 +85,10 @@ public class URLUtils {
   public static URL getAlternateCaseURL(final URL url) {
     try {
       final String filename = getFileName(url);
+      if (filename == null || filename.isEmpty()) {
+        // A URL with no file name (for example a directory URL ending in '/') has no alternate.
+        return null;
+      }
       final String parentURL = getParentURLString(url);
       final String altFilename = StrUtils.getAlternateCaseString(filename);
       return new URL(parentURL + altFilename);

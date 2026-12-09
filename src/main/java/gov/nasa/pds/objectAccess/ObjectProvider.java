@@ -314,10 +314,11 @@ public interface ObjectProvider {
   long getOffset(Object obj);
 
   /**
-   * Gets the length in bytes of a PDS4 data structure.
+   * Gets the length in bytes of a PDS4 data structure. Only Stream_Text (<code>StreamText</code>)
+   * objects are currently supported.
    *
    * @param obj the generated PDS4 data structure object
-   * @return the length, or -1 if the object type is not recognised
+   * @return the length, or -1 if the object type is not supported
    */
   long getObjectLength(Object obj);
 }

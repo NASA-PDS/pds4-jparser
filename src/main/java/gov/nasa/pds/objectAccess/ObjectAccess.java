@@ -911,11 +911,11 @@ public class ObjectAccess implements ObjectProvider {
     Class<?> clazz = obj.getClass();
 
     if (clazz.equals(StreamText.class)) {
-      return (StreamText.class.cast(clazz).getOffset().getValue().longValueExact());
+      return (StreamText.class.cast(obj).getOffset().getValue().longValueExact());
     } else if (clazz.equals(Header.class)) {
-      return (Header.class.cast(clazz).getOffset().getValue().longValueExact());
+      return (Header.class.cast(obj).getOffset().getValue().longValueExact());
     } else if (clazz.equals(EncodedHeader.class)) {
-      return (EncodedHeader.class.cast(clazz).getOffset().getValue().longValueExact());
+      return (EncodedHeader.class.cast(obj).getOffset().getValue().longValueExact());
     } else if (clazz.equals(TableCharacter.class)) {
       return (TableCharacter.class.cast(obj).getOffset().getValue().longValueExact());
     } else if (clazz.equals(TableBinary.class)) {
@@ -923,11 +923,11 @@ public class ObjectAccess implements ObjectProvider {
     } else if (clazz.equals(TableDelimited.class)) {
       return (TableDelimited.class.cast(obj).getOffset().getValue().longValueExact());
     } else if (clazz.equals(Array.class)) {
-      return ((Array.class.cast(clazz)).getOffset().getValue().longValueExact());
+      return ((Array.class.cast(obj)).getOffset().getValue().longValueExact());
     }
 
     if (clazz.equals(ParsableByteStream.class)) {
-      return (ParsableByteStream.class.cast(clazz).getOffset().getValue().longValueExact());
+      return (ParsableByteStream.class.cast(obj).getOffset().getValue().longValueExact());
     }
     // TODO use more generic functionality
     // ArrayList<Object> classes =
@@ -945,7 +945,7 @@ public class ObjectAccess implements ObjectProvider {
   public long getObjectLength(Object obj) {
     Class<?> clazz = obj.getClass();
     if (clazz.equals(StreamText.class)) {
-      return ((StreamText.class.cast(clazz)).getObjectLength().getValue().longValueExact());
+      return ((StreamText.class.cast(obj)).getObjectLength().getValue().longValueExact());
     }
     return -1;
   }
