@@ -8,6 +8,10 @@ import java.net.URISyntaxException;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import gov.nasa.arc.pds.xml.generated.Array;
+import gov.nasa.arc.pds.xml.generated.Array1D;
+import gov.nasa.arc.pds.xml.generated.Array2DImage;
+import gov.nasa.arc.pds.xml.generated.Array3DImage;
+import gov.nasa.arc.pds.xml.generated.Array3DSpectrum;
 import gov.nasa.arc.pds.xml.generated.EncodedHeader;
 import gov.nasa.arc.pds.xml.generated.Header;
 import gov.nasa.arc.pds.xml.generated.ObjectLength;
@@ -47,8 +51,18 @@ public class ObjectAccessOffsetTest {
     array.setOffset(offset());
     ParsableByteStream parsable = new ParsableByteStream();
     parsable.setOffset(offset());
+    // Subclasses of Array, which must resolve the same way as Array itself.
+    Array2DImage array2dImage = new Array2DImage();
+    array2dImage.setOffset(offset());
+    Array3DImage array3dImage = new Array3DImage();
+    array3dImage.setOffset(offset());
+    Array3DSpectrum array3dSpectrum = new Array3DSpectrum();
+    array3dSpectrum.setOffset(offset());
+    Array1D array1d = new Array1D();
+    array1d.setOffset(offset());
     return new Object[][] {{streamText}, {header}, {encodedHeader}, {tableCharacter},
-        {tableBinary}, {tableDelimited}, {array}, {parsable}};
+        {tableBinary}, {tableDelimited}, {array}, {parsable}, {array2dImage}, {array3dImage},
+        {array3dSpectrum}, {array1d}};
   }
 
   @Test(dataProvider = "OffsetObjects")

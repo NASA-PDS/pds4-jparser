@@ -908,26 +908,19 @@ public class ObjectAccess implements ObjectProvider {
   @Override
   public long getOffset(Object obj) {
     // TODO improve this functionality and move to where it belongs?
-    Class<?> clazz = obj.getClass();
-
-    if (clazz.equals(StreamText.class)) {
-      return (StreamText.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(Header.class)) {
-      return (Header.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(EncodedHeader.class)) {
-      return (EncodedHeader.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(TableCharacter.class)) {
-      return (TableCharacter.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(TableBinary.class)) {
-      return (TableBinary.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(TableDelimited.class)) {
-      return (TableDelimited.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(Array.class)) {
-      return ((Array.class.cast(obj)).getOffset().getValue().longValueExact());
-    }
-
-    if (clazz.equals(ParsableByteStream.class)) {
-      return (ParsableByteStream.class.cast(obj).getOffset().getValue().longValueExact());
+    // instanceof (not exact class) so that generated subclasses, such as Array2DImage (an Array),
+    // resolve to the offset declared by their supertype.
+    if (obj instanceof EncodedHeader) {
+      return ((EncodedHeader) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof TableCharacter) {
+      return ((TableCharacter) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof TableBinary) {
+      return ((TableBinary) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof Array) {
+      return ((Array) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof ParsableByteStream) {
+      // Covers StreamText, Header, TableDelimited and the other parsable byte streams.
+      return ((ParsableByteStream) obj).getOffset().getValue().longValueExact();
     }
     // TODO use more generic functionality
     // ArrayList<Object> classes =
@@ -943,9 +936,8 @@ public class ObjectAccess implements ObjectProvider {
 
   @Override
   public long getObjectLength(Object obj) {
-    Class<?> clazz = obj.getClass();
-    if (clazz.equals(StreamText.class)) {
-      return ((StreamText.class.cast(obj)).getObjectLength().getValue().longValueExact());
+    if (obj instanceof StreamText) {
+      return ((StreamText) obj).getObjectLength().getValue().longValueExact();
     }
     return -1;
   }
