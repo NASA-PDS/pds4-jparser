@@ -112,13 +112,13 @@ public class TableWriterTest {
       tableWriter = new TableWriter(table, os);
       for (int i = 0; i < rows; i++) {
         record = tableWriter.createRecord();
-        for (int j = 0; j < cols; j++) {
+        for (long j = 0; j < cols; j++) {
           if (j > 0) {
             record.setString(",");
           }
-          data = charData[i][j];
+          data = charData[i][Math.toIntExact(j)];
           String value = (String) data[0];
-          record.setString(j + 1, value);
+          record.setString(Math.toIntExact(j) + 1, value);
         }
         tableWriter.write(record);
       }
@@ -135,11 +135,12 @@ public class TableWriterTest {
     // Read data file
     for (int i = 0; i < rows; i++) {
       in.read(bytes);
-      for (int j = 0; j < cols; j++) {
-        data = charData[i][j];
-        int offset = adapter.getField(j).getOffset();
+      for (long j = 0; j < cols; j++) {
+        int col = Math.toIntExact(j);
+        data = charData[i][col];
+        int offset = adapter.getField(col).getOffset();
         byte[] actual =
-            Arrays.copyOfRange(bytes, offset, (offset + adapter.getField(j).getLength()));
+            Arrays.copyOfRange(bytes, offset, (offset + adapter.getField(col).getLength()));
         assertEquals(new String(actual, Charset.forName("US-ASCII")).trim(), (String) data[0]);
       }
     }
@@ -203,13 +204,14 @@ public class TableWriterTest {
     InputStream in = new FileInputStream(dataFile);
 
     // Read data file
-    for (int i = 0; i < rows; i++) {
+    for (long i = 0; i < rows; i++) {
       in.read(bytes);
-      for (int j = 0; j < cols; j++) {
-        data = binData[i][j];
-        int offset = adapter.getField(j).getOffset();
+      for (long j = 0; j < cols; j++) {
+        int col = Math.toIntExact(j);
+        data = binData[Math.toIntExact(i)][col];
+        int offset = adapter.getField(col).getOffset();
         byte[] actual =
-            Arrays.copyOfRange(bytes, offset, (offset + adapter.getField(j).getLength()));
+            Arrays.copyOfRange(bytes, offset, (offset + adapter.getField(col).getLength()));
         assertEquals(actual, data[1]);
       }
     }
@@ -240,10 +242,10 @@ public class TableWriterTest {
 
     try {
       tableWriter = new TableWriter(table, writer);
-      for (int i = 0; i < rows; i++) {
+      for (long i = 0; i < rows; i++) {
         record = tableWriter.createRecord();
-        for (int j = 0; j < cols; j++) {
-          record.setString(j + 1, delimitedData[i][j]);
+        for (long j = 0; j < cols; j++) {
+          record.setString(Math.toIntExact(j) + 1, delimitedData[Math.toIntExact(i)][Math.toIntExact(j)]);
         }
         tableWriter.write(record);
       }
@@ -257,10 +259,10 @@ public class TableWriterTest {
     // Read in the delimited data file
     BufferedReader buffer = new BufferedReader(new FileReader(dataFile));
     CSVReader reader = new CSVReader(buffer);
-    for (int i = 0; i < rows; i++) {
+    for (long i = 0; i < rows; i++) {
       String[] line = reader.readNext();
-      for (int j = 0; j < cols; j++) {
-        assertEquals(line[j], delimitedData[i][j]);
+      for (long j = 0; j < cols; j++) {
+        assertEquals(line[Math.toIntExact(j)], delimitedData[Math.toIntExact(i)][Math.toIntExact(j)]);
       }
     }
 

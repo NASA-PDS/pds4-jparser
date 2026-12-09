@@ -250,7 +250,7 @@ public class TableReader implements Closeable {
       this.bufferedReader = new BufferedReader(new InputStreamReader(this.inputStream, "US-ASCII"));
       // skip 'index-1' lines
       // check this again
-      for (int i = 0; i < (index - 1); i++) {
+      for (long i = 0; i < (index - 1); i++) {
         this.bufferedReader.readLine();
       }
 

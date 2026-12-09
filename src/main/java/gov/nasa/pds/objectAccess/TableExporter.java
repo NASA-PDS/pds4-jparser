@@ -269,7 +269,7 @@ public class TableExporter extends ObjectExporter implements Exporter<Object> {
       csvWriter.writeNext(getColumnHeaders(fields));
 
       // Go through the records and read the value of each field.
-      for (int i = 1; i <= adapter.getRecordCount(); i++) {
+      for (long i = 1; i <= adapter.getRecordCount(); i++) {
         String[] data = readColumnData(fields, i, adapter.getRecordLength(), fileAccessor, decoder);
         csvWriter.writeNext(data);
       }
