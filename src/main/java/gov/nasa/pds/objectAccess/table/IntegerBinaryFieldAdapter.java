@@ -70,7 +70,7 @@ public class IntegerBinaryFieldAdapter implements FieldAdapter {
   public byte getByte(byte[] buf, int offset, int length, int startBit, int stopBit) {
     long value = getFieldValue(buf, offset, length);
     if (value < Byte.MIN_VALUE || value > Byte.MAX_VALUE) {
-      throw new NumberFormatException("Binary integer value out of range for byte (" + value + ")");
+      throw new FieldValueOutOfRangeException("Binary integer value out of range for byte (" + value + ")");
     }
 
     return (byte) value;
@@ -80,7 +80,7 @@ public class IntegerBinaryFieldAdapter implements FieldAdapter {
   public short getShort(byte[] buf, int offset, int length, int startBit, int stopBit) {
     long value = getFieldValue(buf, offset, length);
     if (value < Short.MIN_VALUE || value > Short.MAX_VALUE) {
-      throw new NumberFormatException(
+      throw new FieldValueOutOfRangeException(
           "Binary integer value out of range for short (" + value + ")");
     }
 
@@ -91,7 +91,7 @@ public class IntegerBinaryFieldAdapter implements FieldAdapter {
   public int getInt(byte[] buf, int offset, int length, int startBit, int stopBit) {
     long value = getFieldValue(buf, offset, length);
     if (value < Integer.MIN_VALUE || value > Integer.MAX_VALUE) {
-      throw new NumberFormatException("Binary integer value out of range for int (" + value + ")");
+      throw new FieldValueOutOfRangeException("Binary integer value out of range for int (" + value + ")");
     }
 
     return (int) value;
@@ -122,7 +122,7 @@ public class IntegerBinaryFieldAdapter implements FieldAdapter {
   public void setString(String value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified, Charset charset) {
     if (value.length() > length) {
-      throw new IllegalArgumentException("The size of the value is greater than the field length.");
+      throw new InvalidFieldException("The size of the value is greater than the field length.");
     }
     buffer.order(isBigEndian ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN);
     ((Buffer) buffer).position(offset);
@@ -173,14 +173,14 @@ public class IntegerBinaryFieldAdapter implements FieldAdapter {
 
   private long getFieldValue(byte[] b, int offset, int length) {
     if (dataLength != length) {
-      throw new IllegalArgumentException("Declared field length does not match data type length "
+      throw new InvalidFieldException("Declared field length does not match data type length "
           + "(" + length + "!=" + this.dataLength + ")");
     }
     if (offset > b.length) {
-      throw new IllegalArgumentException("Field offset '" + offset
+      throw new InvalidFieldException("Field offset '" + offset
           + "' is greater than the number of bytes in the record '" + b.length + "'");
     } else if ((offset + length) > b.length) {
-      throw new IllegalArgumentException("Field length '" + length + "' with offset '" + offset
+      throw new InvalidFieldException("Field length '" + length + "' with offset '" + offset
           + "' exceeds the number of bytes in the record '" + b.length + "'");
     }
 
@@ -222,14 +222,14 @@ public class IntegerBinaryFieldAdapter implements FieldAdapter {
 
   private BigInteger getBigIntegerFieldValue(byte[] b, int offset, int length) {
     if (dataLength != length) {
-      throw new IllegalArgumentException("Declared field length does not match data type length "
+      throw new InvalidFieldException("Declared field length does not match data type length "
           + "(" + length + "!=" + this.dataLength + ")");
     }
     if (offset > b.length) {
-      throw new IllegalArgumentException("Field offset '" + offset
+      throw new InvalidFieldException("Field offset '" + offset
           + "' is greater than the number of bytes in the record '" + b.length + "'");
     } else if ((offset + length) > b.length) {
-      throw new IllegalArgumentException("Field length '" + length + "' with offset '" + offset
+      throw new InvalidFieldException("Field length '" + length + "' with offset '" + offset
           + "' exceeds the number of bytes in the record '" + b.length + "'");
     }
 
@@ -278,7 +278,7 @@ public class IntegerBinaryFieldAdapter implements FieldAdapter {
 
     byte[] b = getBytes(value);
     if (b.length > length) {
-      throw new IllegalArgumentException("Value too large to fit in field (value="
+      throw new InvalidFieldException("Value too large to fit in field (value="
           + value.toString() + ", length=" + length + ")");
     }
 

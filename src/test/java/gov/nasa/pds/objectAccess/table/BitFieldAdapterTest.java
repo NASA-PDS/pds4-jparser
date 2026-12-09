@@ -113,17 +113,17 @@ public class BitFieldAdapterTest {
         Long.toString(0x12345678));
   }
 
-  @Test(dataProvider = "ByteOutOfRangeTests", expectedExceptions = {NumberFormatException.class})
+  @Test(dataProvider = "ByteOutOfRangeTests", expectedExceptions = {FieldValueOutOfRangeException.class})
   public void testByteOutOfRange(byte[] b) {
     signedAdapter.getByte(b, 0, b.length, 0, b.length * Byte.SIZE - 1);
   }
 
-  @Test(dataProvider = "ShortOutOfRangeTests", expectedExceptions = {NumberFormatException.class})
+  @Test(dataProvider = "ShortOutOfRangeTests", expectedExceptions = {FieldValueOutOfRangeException.class})
   public void testShortOutOfRange(byte[] b) {
     signedAdapter.getShort(b, 0, b.length, 0, b.length * Byte.SIZE - 1);
   }
 
-  @Test(dataProvider = "IntegerOutOfRangeTests", expectedExceptions = {NumberFormatException.class})
+  @Test(dataProvider = "IntegerOutOfRangeTests", expectedExceptions = {FieldValueOutOfRangeException.class})
   public void testIntegerOutOfRange(byte[] b) {
     signedAdapter.getInt(b, 0, b.length, 0, b.length * Byte.SIZE - 1);
   }
@@ -157,19 +157,19 @@ public class BitFieldAdapterTest {
 
 
 
-  @Test(expectedExceptions = {ArrayIndexOutOfBoundsException.class})
+  @Test(expectedExceptions = {FieldIndexOutOfRangeException.class})
   public void testNegativeStartBit() {
     byte[] b = {0x00};
     adapter.getLong(b, 0, b.length, -1, 1);
   }
 
-  @Test(expectedExceptions = {ArrayIndexOutOfBoundsException.class})
+  @Test(expectedExceptions = {FieldIndexOutOfRangeException.class})
   public void testStopBitTooLarge() {
     byte[] b = {0x00};
     adapter.getLong(b, 0, b.length, 0, b.length * Byte.SIZE);
   }
 
-  @Test(expectedExceptions = {IllegalArgumentException.class})
+  @Test(expectedExceptions = {InvalidFieldException.class})
   public void testFieldWiderThanLong() {
     byte[] b = new byte[9];
     adapter.getLong(b, 0, b.length, 0, Long.SIZE);

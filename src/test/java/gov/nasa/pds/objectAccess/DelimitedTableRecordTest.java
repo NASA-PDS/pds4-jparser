@@ -35,6 +35,10 @@ import java.util.HashMap;
 import java.util.Map;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import gov.nasa.pds.objectAccess.table.FieldIndexOutOfRangeException;
+import gov.nasa.pds.objectAccess.table.FieldValueOutOfRangeException;
+import gov.nasa.pds.objectAccess.table.InvalidFieldException;
+import gov.nasa.pds.objectAccess.table.UnsupportedFieldOperationException;
 
 public class DelimitedTableRecordTest {
   private int fieldCount = 5;
@@ -148,7 +152,7 @@ public class DelimitedTableRecordTest {
     }
   }
 
-  @Test(expectedExceptions = UnsupportedOperationException.class)
+  @Test(expectedExceptions = UnsupportedFieldOperationException.class)
   public void testSetStringNoIndex() {
     DelimitedTableRecord rec = new DelimitedTableRecord(map, fieldCount);
     rec.setString("No_Index");
@@ -182,26 +186,26 @@ public class DelimitedTableRecordTest {
     }
   }
 
-  @Test(dataProvider = "ByteOutOfRangeTests", expectedExceptions = {NumberFormatException.class})
+  @Test(dataProvider = "ByteOutOfRangeTests", expectedExceptions = {FieldValueOutOfRangeException.class})
   public void testByteOutOfRange(String[] value) {
     DelimitedTableRecord rec = new DelimitedTableRecord(map, fieldCount, value);
     rec.getByte(1);
   }
 
-  @Test(dataProvider = "ShortOutOfRangeTests", expectedExceptions = {NumberFormatException.class})
+  @Test(dataProvider = "ShortOutOfRangeTests", expectedExceptions = {FieldValueOutOfRangeException.class})
   public void testShortOutOfRange(String[] value) {
     DelimitedTableRecord rec = new DelimitedTableRecord(map, fieldCount, value);
     rec.getShort(1);
   }
 
   @Test(dataProvider = "IndexOutOfRangeTests",
-      expectedExceptions = ArrayIndexOutOfBoundsException.class)
+      expectedExceptions = FieldIndexOutOfRangeException.class)
   public void testIndexOutOfRange(int index) {
     DelimitedTableRecord rec = new DelimitedTableRecord(map, fieldCount);
     rec.setString(index, "Bad_Index");
   }
 
-  @Test(expectedExceptions = IllegalArgumentException.class)
+  @Test(expectedExceptions = InvalidFieldException.class)
   public void testIllegalFieldName() {
     DelimitedTableRecord rec = new DelimitedTableRecord(map, fieldCount);
     rec.getInt("Bad_Field");

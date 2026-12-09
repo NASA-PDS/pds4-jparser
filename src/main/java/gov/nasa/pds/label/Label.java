@@ -143,7 +143,9 @@ public class Label {
       oa = new ObjectAccess(parentDir);
       genericProduct = oa.getProduct(labelUri.toURL(), Product.class);
       standard = LabelStandard.PDS4;
-    } catch (Exception e) {
+    } catch (URISyntaxException | MalformedURLException | IllegalArgumentException
+        | ParseException e) {
+      // IllegalArgumentException: the label URI is not absolute, so its parent cannot be resolved.
       throw new ParseException(e.getMessage(), e);
     }
   }

@@ -214,7 +214,8 @@ public class ObjectAccess implements ObjectProvider {
     } catch (IOException io) {
       LOGGER.error("Failed to load the product from the label.", io);
       throw new ParseException("Unable to parse the product label", io);
-    } catch (Exception e) {
+    } catch (ClassCastException | IllegalArgumentException e) {
+      // The label root element is not the requested product class, or the label is unusable.
       throw new ParseException("Error while parsing the product label", e);
     }
   }
@@ -256,7 +257,7 @@ public class ObjectAccess implements ObjectProvider {
 
   @Override
   public void setObservationalProduct(String relativeXmlFilePath, ProductObservational product)
-      throws Exception {
+      throws JAXBException, IOException {
     setObservationalProduct(relativeXmlFilePath, product, null);
   }
 
@@ -272,11 +273,12 @@ public class ObjectAccess implements ObjectProvider {
    *
    * @param labelContext A context to use when creating the XML file. Can be set to null.
    *
-   * @throws Exception If there was an error creating the XML file.
+   * @throws JAXBException If the product could not be marshalled to XML.
+   * @throws IOException If the XML file could not be written.
    */
   @Override
   public void setObservationalProduct(String relativeXmlFilePath, ProductObservational product,
-      XMLLabelContext labelContext) throws Exception {
+      XMLLabelContext labelContext) throws JAXBException, IOException {
     try {
       Marshaller m = fetchJAXBContext().createMarshaller();
       m.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);
@@ -297,7 +299,7 @@ public class ObjectAccess implements ObjectProvider {
           conn.setDoOutput(true);
           os = conn.getOutputStream();
           m.marshal(product, os);
-        } catch (Exception e) {
+        } catch (IOException | JAXBException e) {
           LOGGER.error("Failed to set the product observational.", e);
           e.printStackTrace();
           throw e;
@@ -906,26 +908,19 @@ public class ObjectAccess implements ObjectProvider {
   @Override
   public long getOffset(Object obj) {
     // TODO improve this functionality and move to where it belongs?
-    Class<?> clazz = obj.getClass();
-
-    if (clazz.equals(StreamText.class)) {
-      return (StreamText.class.cast(clazz).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(Header.class)) {
-      return (Header.class.cast(clazz).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(EncodedHeader.class)) {
-      return (EncodedHeader.class.cast(clazz).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(TableCharacter.class)) {
-      return (TableCharacter.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(TableBinary.class)) {
-      return (TableBinary.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(TableDelimited.class)) {
-      return (TableDelimited.class.cast(obj).getOffset().getValue().longValueExact());
-    } else if (clazz.equals(Array.class)) {
-      return ((Array.class.cast(clazz)).getOffset().getValue().longValueExact());
-    }
-
-    if (clazz.equals(ParsableByteStream.class)) {
-      return (ParsableByteStream.class.cast(clazz).getOffset().getValue().longValueExact());
+    // instanceof (not exact class) so that generated subclasses, such as Array2DImage (an Array),
+    // resolve to the offset declared by their supertype.
+    if (obj instanceof EncodedHeader) {
+      return ((EncodedHeader) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof TableCharacter) {
+      return ((TableCharacter) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof TableBinary) {
+      return ((TableBinary) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof Array) {
+      return ((Array) obj).getOffset().getValue().longValueExact();
+    } else if (obj instanceof ParsableByteStream) {
+      // Covers StreamText, Header, TableDelimited and the other parsable byte streams.
+      return ((ParsableByteStream) obj).getOffset().getValue().longValueExact();
     }
     // TODO use more generic functionality
     // ArrayList<Object> classes =
@@ -941,9 +936,8 @@ public class ObjectAccess implements ObjectProvider {
 
   @Override
   public long getObjectLength(Object obj) {
-    Class<?> clazz = obj.getClass();
-    if (clazz.equals(StreamText.class)) {
-      return ((StreamText.class.cast(clazz)).getObjectLength().getValue().longValueExact());
+    if (obj instanceof StreamText) {
+      return ((StreamText) obj).getObjectLength().getValue().longValueExact();
     }
     return -1;
   }
