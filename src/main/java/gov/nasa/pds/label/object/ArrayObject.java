@@ -319,7 +319,7 @@ public class ArrayObject extends DataObject {
 
     for (int i = 0; i < dimensions.length; ++i) {
       if (position[i] < 0 || position[i] >= dimensions[i]) {
-        throw new ArrayIndexOutOfBoundsException(
+        throw new ArrayPositionOutOfRangeException(
             "Index " + i + " out of bounds (" + position[i] + ")");
       }
     }
@@ -408,7 +408,7 @@ public class ArrayObject extends DataObject {
   
   private void checkDimensions(int expected) {
     if (expected != dimensions.length) {
-      throw new IllegalArgumentException(
+      throw new ArrayDimensionMismatchException(
           "Array access with wrong number of dimensions: " + expected + "!=" + dimensions.length);
     }
   }
@@ -429,7 +429,7 @@ public class ArrayObject extends DataObject {
    */
   public BufferedImage as2DImage() {
     if (!(array instanceof Array2DImage)) {
-      throw new UnsupportedOperationException("Data object is not a 2-D image.");
+      throw new NotAnImageException("Data object is not a 2-D image (Array_2D_Image).");
     }
 
     BufferedImage image =

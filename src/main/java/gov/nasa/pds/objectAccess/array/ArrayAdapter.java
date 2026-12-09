@@ -35,6 +35,8 @@ import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.channels.SeekableByteChannel;
 
+import gov.nasa.pds.label.object.ArrayDimensionMismatchException;
+
 /**
  * Implements a class that gives access to the elements of an array.
  */
@@ -251,7 +253,7 @@ public class ArrayAdapter {
 
   private void checkDimensions(int[] position) {
     if (position.length != dimensions.length) {
-      throw new IllegalArgumentException("Array position as wrong number of dimensions: "
+      throw new ArrayDimensionMismatchException("Array position has wrong number of dimensions: "
           + position.length + "!=" + dimensions.length);
     }
   }
