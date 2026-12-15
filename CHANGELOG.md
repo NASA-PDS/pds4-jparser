@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.0.2](https://github.com/NASA-PDS/pds4-jparser/tree/4.0.2) (2026-12-15)
+
+[Full Changelog](https://github.com/NASA-PDS/pds4-jparser/compare/v4.0.2...4.0.2)
+
+**Improvements:**
+
+- Fix code scanning alert - Comparison of narrow type with wide type in loop condition [\#98](https://github.com/NASA-PDS/pds4-jparser/issues/98)
+- Upgrade JAXB per AccessInjector WARNING from previous errors [\#15](https://github.com/NASA-PDS/pds4-jparser/issues/15)
+
+**Defects:**
+
+- Memory mappings retained after ByteWiseFileAccessor.close\(\) prevent temporary directory cleanup on NFS [\#230](https://github.com/NASA-PDS/pds4-jparser/issues/230) [[s.low](https://github.com/NASA-PDS/pds4-jparser/labels/s.low)]
+- Fix code scanning alert - Resolving XML external entity in user-controlled data [\#52](https://github.com/NASA-PDS/pds4-jparser/issues/52) [[s.low](https://github.com/NASA-PDS/pds4-jparser/labels/s.low)]
+
+## [v4.0.2](https://github.com/NASA-PDS/pds4-jparser/tree/v4.0.2) (2026-11-10)
+
+[Full Changelog](https://github.com/NASA-PDS/pds4-jparser/compare/release/4.0.2...v4.0.2)
+
 ## [release/4.0.2](https://github.com/NASA-PDS/pds4-jparser/tree/release/4.0.2) (2026-11-10)
 
 [Full Changelog](https://github.com/NASA-PDS/pds4-jparser/compare/v4.0.1...release/4.0.2)
