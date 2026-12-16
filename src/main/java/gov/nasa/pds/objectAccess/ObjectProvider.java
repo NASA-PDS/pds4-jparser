@@ -31,8 +31,10 @@
 package gov.nasa.pds.objectAccess;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import jakarta.xml.bind.JAXBException;
 import gov.nasa.arc.pds.xml.generated.Array;
 import gov.nasa.arc.pds.xml.generated.Array2DImage;
 import gov.nasa.arc.pds.xml.generated.Array3DImage;
@@ -280,9 +282,11 @@ public interface ObjectProvider {
    *        ObjectAccess archive root
    * 
    * @param product The Product_Observational object to serialize into an XML file.
+   * @throws JAXBException If the product could not be marshalled to XML.
+   * @throws IOException If the XML file could not be written.
    */
   void setObservationalProduct(String relativeXmlFilePath, ProductObservational product)
-      throws Exception;
+      throws JAXBException, IOException;
 
   /**
    * Writes a label given the product XML file.
@@ -294,12 +298,27 @@ public interface ObjectProvider {
    *
    * @param context A context to use when creating the XML file. Can be set to null.
    *
-   * @throws Exception If there was an error creating the XML file.
+   * @throws JAXBException If the product could not be marshalled to XML.
+   * @throws IOException If the XML file could not be written.
    */
   void setObservationalProduct(String relativeXmlFilePath, ProductObservational product,
-      XMLLabelContext context) throws Exception;
+      XMLLabelContext context) throws JAXBException, IOException;
 
-  long getOffset(Object obj) throws Exception;
+  /**
+   * Gets the byte offset, within its data file, of a PDS4 data structure (header, table, array,
+   * or stream text).
+   *
+   * @param obj the generated PDS4 data structure object
+   * @return the offset, or -1 if the object type is not recognised
+   */
+  long getOffset(Object obj);
 
-  long getObjectLength(Object obj) throws Exception;
+  /**
+   * Gets the length in bytes of a PDS4 data structure. Only Stream_Text (<code>StreamText</code>)
+   * objects are currently supported.
+   *
+   * @param obj the generated PDS4 data structure object
+   * @return the length, or -1 if the object type is not supported
+   */
+  long getObjectLength(Object obj);
 }

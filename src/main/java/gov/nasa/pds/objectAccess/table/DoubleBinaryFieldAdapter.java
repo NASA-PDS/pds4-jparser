@@ -58,22 +58,22 @@ public class DoubleBinaryFieldAdapter implements FieldAdapter {
 
   @Override
   public byte getByte(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException("Cannot get a binary float as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot get a binary float as an integer.");
   }
 
   @Override
   public short getShort(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException("Cannot get a binary float as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot get a binary float as an integer.");
   }
 
   @Override
   public int getInt(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException("Cannot get a binary float as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot get a binary float as an integer.");
   }
 
   @Override
   public long getLong(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException("Cannot get a binary float as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot get a binary float as an integer.");
   }
 
   @Override
@@ -102,25 +102,25 @@ public class DoubleBinaryFieldAdapter implements FieldAdapter {
   @Override
   public void setByte(byte value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException("Cannot set a binary double as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot set a binary double as an integer.");
   }
 
   @Override
   public void setShort(short value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException("Cannot set a binary double as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot set a binary double as an integer.");
   }
 
   @Override
   public void setInt(int value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException("Cannot set a binary double as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot set a binary double as an integer.");
   }
 
   @Override
   public void setLong(long value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException("Cannot set a binary double as an integer.");
+    throw new UnsupportedFieldOperationException("Cannot set a binary double as an integer.");
   }
 
   @Override

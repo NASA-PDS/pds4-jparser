@@ -52,32 +52,32 @@ public class DefaultFieldAdapter implements FieldAdapter {
 
   @Override
   public byte getByte(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public short getShort(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public int getInt(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public long getLong(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public float getFloat(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public double getDouble(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
@@ -94,44 +94,44 @@ public class DefaultFieldAdapter implements FieldAdapter {
   @Override
   public void setByte(byte value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setShort(short value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setInt(int value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setLong(long value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setFloat(float value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setDouble(double value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setString(String value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified, Charset charset) {
     if (value.length() > length) {
-      throw new IllegalArgumentException("The size of the value is greater than the field length.");
+      throw new InvalidFieldException("The size of the value is greater than the field length.");
     }
     ((Buffer) buffer).position(offset);
     buffer.put(getJustifiedValue(value, length, isRightJustified, charset), 0, length);
@@ -170,12 +170,12 @@ public class DefaultFieldAdapter implements FieldAdapter {
 
   @Override
   public BigInteger getBigInteger(byte[] buf, int offset, int length, int startBit, int stopBit) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setBigInteger(BigInteger value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustified) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 }

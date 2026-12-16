@@ -48,7 +48,7 @@ public class NumericTextFieldAdapter extends DefaultFieldAdapter {
   public byte getByte(byte[] buf, int offset, int length, int startBit, int stopBit) {
     int value = this.getBigInteger(buf, offset, length, startBit, stopBit).intValue();
     if (value < Byte.MIN_VALUE || value > Byte.MAX_VALUE) {
-      throw new NumberFormatException("Value is out of range of a byte (" + value + ")");
+      throw new FieldValueOutOfRangeException("Value is out of range of a byte (" + value + ")");
     }
 
     return (byte) value;
@@ -58,7 +58,7 @@ public class NumericTextFieldAdapter extends DefaultFieldAdapter {
   public short getShort(byte[] buf, int offset, int length, int startBit, int stopBit) {
     int value = this.getBigInteger(buf, offset, length, startBit, stopBit).intValue();
     if (value < Short.MIN_VALUE || value > Short.MAX_VALUE) {
-      throw new NumberFormatException("Value is out of range of a short (" + value + ")");
+      throw new FieldValueOutOfRangeException("Value is out of range of a short (" + value + ")");
     }
 
     return (short) value;

@@ -50,6 +50,8 @@ class ImageConverter {
 
   // BufferedImage.TYPE_USHORT_GRAY; //NOTE the only rasters that work are byte.
   private static final ImageConverter INSTANCE = new ImageConverter();
+  // Raw image samples are 12-bit values (0..4095) stored in 16-bit words; the output raster is
+  // 8-bit grayscale (0..255), so each sample is divided by 4096 / 256 = 16.
   private static final int SCALE_12_TO_8_BITS = 4096 / 256;
 
   private ImageConverter() {}
@@ -114,7 +116,7 @@ class ImageConverter {
           raster.setSample(x, y, 0, value / SCALE_12_TO_8_BITS);
         }
       }
-    } catch (Exception e) {
+    } catch (IOException e) {
       String m = "EOF at byte number: " + countBytes + "inputFile: " + inputFile.toString();
       LOGGER.error(m, e);
     } finally {

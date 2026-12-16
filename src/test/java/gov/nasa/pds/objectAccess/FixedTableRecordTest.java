@@ -39,6 +39,8 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import gov.nasa.pds.label.object.FieldDescription;
 import gov.nasa.pds.label.object.FieldType;
+import gov.nasa.pds.objectAccess.table.FieldIndexOutOfRangeException;
+import gov.nasa.pds.objectAccess.table.InvalidFieldException;
 
 public class FixedTableRecordTest {
 
@@ -102,7 +104,7 @@ public class FixedTableRecordTest {
   }
 
   @Test(dataProvider = "IndexOutOfRangeTests",
-      expectedExceptions = ArrayIndexOutOfBoundsException.class)
+      expectedExceptions = FieldIndexOutOfRangeException.class)
   public void testIndexOutOfRange(int index) {
     byte[] value = {0x12, 0x34, 0x56, 0x78, 0x1A};
     FixedTableRecord rec =
@@ -118,7 +120,7 @@ public class FixedTableRecordTest {
         {0}, {fields.size() + 1}};
   }
 
-  @Test(expectedExceptions = IllegalArgumentException.class)
+  @Test(expectedExceptions = InvalidFieldException.class)
   public void testIllegalFieldName() {
     byte[] value = {0x12, 0x34, 0x56, 0x78, 0x1A};
     FixedTableRecord rec =

@@ -53,7 +53,7 @@ public class NumericTextFieldAdapterTest {
     assertEquals(adapter.getInt(b, 0, b.length, 0, 0), Integer.parseInt(s));
   }
 
-  @Test(dataProvider = "BadByteTests", expectedExceptions = {NumberFormatException.class})
+  @Test(dataProvider = "BadByteTests", expectedExceptions = {FieldValueOutOfRangeException.class})
   public void testBadByte(String s) {
     byte[] b = s.getBytes(Charset.forName("US-ASCII"));
     assertEquals(adapter.getByte(b, 0, b.length, 0, 0), Byte.parseByte(s));
@@ -67,7 +67,7 @@ public class NumericTextFieldAdapterTest {
         {"128"}, {"-129"}};
   }
 
-  @Test(dataProvider = "BadShortTests", expectedExceptions = {NumberFormatException.class})
+  @Test(dataProvider = "BadShortTests", expectedExceptions = {FieldValueOutOfRangeException.class})
   public void testBadShort(String s) {
     byte[] b = s.getBytes(Charset.forName("US-ASCII"));
     assertEquals(adapter.getShort(b, 0, b.length, 0, 0), Short.parseShort(s));
@@ -186,7 +186,7 @@ public class NumericTextFieldAdapterTest {
     assertEquals(bytes, b);
   }
 
-  @Test(expectedExceptions = IllegalArgumentException.class)
+  @Test(expectedExceptions = InvalidFieldException.class)
   public void testBadFieldLength() {
     ByteBuffer buffer = ByteBuffer.allocate(10);
     adapter.setFloat(Float.MAX_VALUE, 0, Float.SIZE / Byte.SIZE, buffer, false);

@@ -40,6 +40,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import gov.nasa.pds.label.object.RecordLocation;
 import gov.nasa.pds.label.object.TableRecord;
+import gov.nasa.pds.objectAccess.table.FieldIndexOutOfRangeException;
+import gov.nasa.pds.objectAccess.table.FieldValueOutOfRangeException;
+import gov.nasa.pds.objectAccess.table.InvalidFieldException;
+import gov.nasa.pds.objectAccess.table.UnsupportedFieldOperationException;
 
 /**
  * Implements a delimited table record.
@@ -113,7 +117,7 @@ public class DelimitedTableRecord implements TableRecord {
     if (value.equals("false") || value.equals("0")) {
       return false;
     } else {
-      throw new IllegalArgumentException("Field value is not a valid boolean (" + value + ")");
+      throw new InvalidFieldException("Field value is not a valid boolean (" + value + ")");
     }
   }
 
@@ -122,7 +126,7 @@ public class DelimitedTableRecord implements TableRecord {
     checkIndexRange(index);
     int value = Integer.parseInt(recordValue[index - 1].trim());
     if (value < Short.MIN_VALUE || value > Short.MAX_VALUE) {
-      throw new NumberFormatException("Value is out of range of a short (" + value + ")");
+      throw new FieldValueOutOfRangeException("Value is out of range of a short (" + value + ")");
     }
 
     return (short) value;
@@ -139,7 +143,7 @@ public class DelimitedTableRecord implements TableRecord {
     checkIndexRange(index);
     int value = Integer.parseInt(recordValue[index - 1].trim());
     if (value < Byte.MIN_VALUE || value > Byte.MAX_VALUE) {
-      throw new NumberFormatException("Value is out of range of a byte (" + value + ")");
+      throw new FieldValueOutOfRangeException("Value is out of range of a byte (" + value + ")");
     }
 
     return (byte) value;
@@ -220,7 +224,7 @@ public class DelimitedTableRecord implements TableRecord {
 
   @Override
   public String getString(int index, Charset charset) {
-    throw new UnsupportedOperationException("Operation not supported.");
+    throw new UnsupportedFieldOperationException("Operation not supported.");
   }
 
   @Override
@@ -231,7 +235,7 @@ public class DelimitedTableRecord implements TableRecord {
 
   @Override
   public String getString(String name, Charset charset) {
-    throw new UnsupportedOperationException("Operation not supported.");
+    throw new UnsupportedFieldOperationException("Operation not supported.");
   }
 
   @Override
@@ -249,7 +253,7 @@ public class DelimitedTableRecord implements TableRecord {
 
   @Override
   public void setString(String value) {
-    throw new UnsupportedOperationException("Operation not supported.");
+    throw new UnsupportedFieldOperationException("Operation not supported.");
   }
 
   @Override
@@ -359,7 +363,7 @@ public class DelimitedTableRecord implements TableRecord {
     if (index <= 0 || index > fieldCount) {
       String msg = "The index is out of range (1 to " + fieldCount + ").";
       LOGGER.error(msg);
-      throw new ArrayIndexOutOfBoundsException(msg);
+      throw new FieldIndexOutOfRangeException(msg);
     }
   }
 
@@ -373,7 +377,7 @@ public class DelimitedTableRecord implements TableRecord {
     if (!this.fieldMap.containsKey(name)) {
       String msg = "'" + name + "' is not a valid field name.";
       LOGGER.error(msg);
-      throw new IllegalArgumentException(msg);
+      throw new InvalidFieldException(msg);
     }
   }
 

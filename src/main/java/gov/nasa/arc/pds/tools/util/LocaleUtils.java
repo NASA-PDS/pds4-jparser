@@ -154,7 +154,7 @@ public class LocaleUtils {
     final Matcher matcher = LOCALE_PATTERN.matcher(localeName);
     // check if locale string appears to be in correct form
     if (!matcher.matches()) {
-      throw new RuntimeException(
+      throw new InvalidLocaleNameException(
           "Invalid locale name. The form must be LL[_CC][_VVV] where LL = 2 char language code, CC is an optional 2 char country code and VVV is an optional N character variant.");
     }
 
@@ -210,7 +210,8 @@ public class LocaleUtils {
       message = bundle.getString(key);
     } catch (MissingResourceException e) {
       if (this.devMode) {
-        throw new RuntimeException("Unable to find message for key \"" + key + "\".");
+        throw new MissingResourceException("Unable to find message for key \"" + key + "\".",
+            bundle.getClass().getName(), key);
       }
       // return key as message if not in dev mode
       return key;

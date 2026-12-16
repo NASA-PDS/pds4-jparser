@@ -75,7 +75,7 @@ public class BitFieldAdapter implements FieldAdapter {
     if (value < Byte.MIN_VALUE || value > Byte.MAX_VALUE) {
       String msg = "Binary integer value out of range for byte (" + value + ")";
       LOGGER.error(msg);
-      throw new NumberFormatException();
+      throw new FieldValueOutOfRangeException(msg);
     }
 
     return (byte) value;
@@ -87,7 +87,7 @@ public class BitFieldAdapter implements FieldAdapter {
     if (value < Short.MIN_VALUE || value > Short.MAX_VALUE) {
       String msg = "Binary integer value out of range for short (" + value + ")";
       LOGGER.error(msg);
-      throw new NumberFormatException(msg);
+      throw new FieldValueOutOfRangeException(msg);
     }
 
     return (short) value;
@@ -99,7 +99,7 @@ public class BitFieldAdapter implements FieldAdapter {
     if (value < Integer.MIN_VALUE || value > Integer.MAX_VALUE) {
       String msg = "Binary integer value out of range for int (" + value + ")";
       LOGGER.error(msg);
-      throw new NumberFormatException(msg);
+      throw new FieldValueOutOfRangeException(msg);
     }
 
     return (int) value;
@@ -123,70 +123,72 @@ public class BitFieldAdapter implements FieldAdapter {
   @Override
   public void setString(String value, int offset, int length, ByteBuffer buf,
       boolean isRightJustifed) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setString(String value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustifed, Charset charset) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setInt(int value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustifed) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setDouble(double value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustifed) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setFloat(float value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustifed) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setShort(short value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustifed) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setByte(byte value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustifed) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   @Override
   public void setLong(long value, int offset, int length, ByteBuffer buffer,
       boolean isRightJustifed) {
-    throw new UnsupportedOperationException(NOT_SUPPORTED);
+    throw new UnsupportedFieldOperationException(NOT_SUPPORTED);
   }
 
   private long getFieldValue(byte[] b, int offset, int length, int startBit, int stopBit) {
     if (startBit < 0) {
       String msg = "Start bit is negative (" + startBit + ")";
       LOGGER.error(msg);
-      throw new ArrayIndexOutOfBoundsException(msg);
+      throw new FieldIndexOutOfRangeException(msg);
     }
     if (stopBit >= length * Byte.SIZE) {
       String msg =
           "Stop bit past end of packed field (" + stopBit + " > " + (length * Byte.SIZE - 1) + ")";
       LOGGER.error(msg);
-      throw new ArrayIndexOutOfBoundsException(msg);
+      throw new FieldIndexOutOfRangeException(msg);
     }
     if (stopBit - startBit + 1 > Long.SIZE) {
       String msg =
           "Bit field is wider than long (" + (stopBit - startBit + 1) + " > " + Long.SIZE + ")";
       LOGGER.error(msg);
-      throw new IllegalArgumentException(msg);
+      throw new InvalidFieldException(msg);
     }
 
+    // startBit and stopBit are zero-based bit positions within the packed Field_Binary that holds
+    // this Field_Bit, so the byte holding the first bit is startBit / 8.
     int startByte = startBit / Byte.SIZE;
 
     // hint: startBit & Byte.SIZE-1 == startBit & Byte.Size but can be faster

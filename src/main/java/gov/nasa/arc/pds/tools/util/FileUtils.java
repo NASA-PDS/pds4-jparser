@@ -5,6 +5,7 @@ import java.io.Closeable;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,7 +77,8 @@ public class FileUtils {
   public static List<File> getFilesByPattern(final File sourceFile, final Pattern searchPattern,
       final boolean recursive) {
     if (!sourceFile.exists()) {
-      throw new RuntimeException("File \"" + sourceFile.toString() + "\" was not found.");
+      throw new SourceFileNotFoundException(
+          "File \"" + sourceFile.toString() + "\" was not found.");
     }
     final Stack<File> dirStack = new Stack<>();
 
@@ -186,7 +188,8 @@ public class FileUtils {
       final Pattern searchPattern, final boolean recursive,
       final boolean excludeSourceControlFiles) {
     if (!sourceFile.exists()) {
-      throw new RuntimeException("File \"" + sourceFile.toString() + "\" was not found.");
+      throw new SourceFileNotFoundException(
+          "File \"" + sourceFile.toString() + "\" was not found.");
     }
 
     final Stack<File> dirStack = new Stack<>();
@@ -318,7 +321,7 @@ public class FileUtils {
     if (normalFullPath.indexOf(normalBasePath) == -1) {
       // try normalizing paths
 
-      throw new RuntimeException("target file '" + normalFullPath
+      throw new InvalidFilePathException("target file '" + normalFullPath
           + "' is not a child of provided base directory '" + normalBasePath + "'.");
     }
     if (normalFullPath.equals(normalBasePath)) {
@@ -449,7 +452,7 @@ public class FileUtils {
       is.close();
       success = true;
     } catch (IOException e) {
-      throw new RuntimeException(e);
+      throw new UncheckedIOException(e);
     } finally {
       close(is, success);
     }
@@ -460,9 +463,9 @@ public class FileUtils {
     if (closeMe != null) {
       try {
         closeMe.close();
-      } catch (Throwable t) {
+      } catch (IOException e) {
         if (reThrowExceptions) {
-          throw new RuntimeException(t);
+          throw new UncheckedIOException(e);
         }
       }
     }
@@ -516,7 +519,8 @@ public class FileUtils {
 
   public static boolean empty(final File directory) {
     if (!directory.isDirectory()) {
-      throw new RuntimeException("File \"" + directory.toString() + "\" is not a directory");
+      throw new InvalidFilePathException(
+          "File \"" + directory.toString() + "\" is not a directory");
     }
     final File[] files = directory.listFiles();
     if ((files.length == 0) || (files.length == 1 && files[0].getName().equals(".svn"))) { //$NON-NLS-1$
