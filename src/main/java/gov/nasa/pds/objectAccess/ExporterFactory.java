@@ -31,6 +31,8 @@
 package gov.nasa.pds.objectAccess;
 
 import java.io.File;
+import java.io.IOException;
+import java.net.URISyntaxException;
 import java.net.URL;
 import gov.nasa.arc.pds.xml.generated.FileAreaObservational;
 import gov.nasa.pds.label.object.DataObjectLocation;
@@ -53,10 +55,13 @@ public class ExporterFactory {
    * @param label the PDS label file
    * @param fileAreaIndex the file area inside the label containing the data to export
    * @return an instance of a TwoDImageExporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
   public static TwoDImageExporter get2DImageExporter(File label, int fileAreaIndex)
-      throws Exception {
+      throws IOException, URISyntaxException, ParseException, LabelContentException {
     return get2DImageExporter(label.toURI().toURL(), fileAreaIndex);
   }
 
@@ -66,10 +71,13 @@ public class ExporterFactory {
    * @param label the PDS label file
    * @param fileAreaIndex the file area inside the label containing the data to export
    * @return an instance of a TwoDImageExporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
   public static TwoDImageExporter get2DImageExporter(URL label, int fileAreaIndex)
-      throws Exception {
+      throws IOException, URISyntaxException, ParseException, LabelContentException {
     return new TwoDImageExporter(label, fileAreaIndex);
   }
 
@@ -79,10 +87,13 @@ public class ExporterFactory {
    * @param label the PDS label file.
    * @param fileAreaIndex the file area inside the label containing the data to export.
    * @return an instance of a ThreeDImageExporter.
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
   public static ThreeDImageExporter get3DImageExporter(File label, int fileAreaIndex)
-      throws Exception {
+      throws IOException, URISyntaxException, ParseException, LabelContentException {
     return get3DImageExporter(label.toURI().toURL(), fileAreaIndex);
   }
 
@@ -92,10 +103,13 @@ public class ExporterFactory {
    * @param label the PDS label file.
    * @param fileAreaIndex the file area inside the label containing the data to export.
    * @return an instance of a ThreeDImageExporter.
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
   public static ThreeDImageExporter get3DImageExporter(URL label, int fileAreaIndex)
-      throws Exception {
+      throws IOException, URISyntaxException, ParseException, LabelContentException {
     return new ThreeDImageExporter(label, fileAreaIndex);
   }
 
@@ -105,10 +119,13 @@ public class ExporterFactory {
    * @param label the PDS label file.
    * @param fileAreaIndex the file area inside the label containing the data to export.
    * @return an instance of a ThreeDSpectrumExporter.
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
   public static ThreeDSpectrumExporter get3DSpectrumExporter(File label, int fileAreaIndex)
-      throws Exception {
+      throws IOException, URISyntaxException, ParseException, LabelContentException {
     return get3DSpectrumExporter(label.toURI().toURL(), fileAreaIndex);
   }
 
@@ -118,10 +135,13 @@ public class ExporterFactory {
    * @param label the PDS label file.
    * @param fileAreaIndex the file area inside the label containing the data to export.
    * @return an instance of a ThreeDSpectrumExporter.
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
   public static ThreeDSpectrumExporter get3DSpectrumExporter(URL label, int fileAreaIndex)
-      throws Exception {
+      throws IOException, URISyntaxException, ParseException, LabelContentException {
     return new ThreeDSpectrumExporter(label, fileAreaIndex);
   }
 
@@ -131,9 +151,12 @@ public class ExporterFactory {
    * @param label the PDS label file
    * @param fileAreaIndex the file area inside the label containing the data to export
    * @return an instance of a TableExporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  public static TableExporter getTableExporter(File label, int fileAreaIndex) throws Exception {
+  public static TableExporter getTableExporter(File label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     return getTableExporter(label.toURI().toURL(), fileAreaIndex);
   }
 
@@ -143,9 +166,12 @@ public class ExporterFactory {
    * @param label the PDS label file
    * @param fileAreaIndex the file area inside the label containing the data to export
    * @return an instance of a TableExporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  public static TableExporter getTableExporter(URL label, int fileAreaIndex) throws Exception {
+  public static TableExporter getTableExporter(URL label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     return new TableExporter(label, fileAreaIndex);
   }
 
@@ -155,10 +181,10 @@ public class ExporterFactory {
    * @param fileArea the file area object containing the data to export
    * @param provider the object provider pointing to the PDS4 label
    * @return an instance of a TwoDImageExporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
    */
   public static TwoDImageExporter get2DImageExporter(FileAreaObservational fileArea,
-      ObjectProvider provider) throws Exception {
+      ObjectProvider provider) throws IOException {
     return new TwoDImageExporter(fileArea, provider);
   }
 
@@ -168,10 +194,10 @@ public class ExporterFactory {
    * @param fileArea the file area object containing the data to export
    * @param provider the object provider pointing to the PDS4 label
    * @return an instance of a ThreeDImageExporter.
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
    */
   public static ThreeDImageExporter get3DImageExporter(FileAreaObservational fileArea,
-      ObjectProvider provider) throws Exception {
+      ObjectProvider provider) throws IOException {
     return new ThreeDImageExporter(fileArea, provider);
   }
 
@@ -181,10 +207,10 @@ public class ExporterFactory {
    * @param fileArea the file area object containing the data to export
    * @param provider the object provider pointing to the PDS4 label
    * @return an instance of a ThreeDSpectrumExporter.
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
    */
   public static ThreeDSpectrumExporter get3DSpectrumExporter(FileAreaObservational fileArea,
-      ObjectProvider provider) throws Exception {
+      ObjectProvider provider) throws IOException {
     return new ThreeDSpectrumExporter(fileArea, provider);
   }
 
@@ -194,10 +220,10 @@ public class ExporterFactory {
    * @param fileArea the file area object containing the data to export
    * @param provider the object provider pointing to the PDS4 label
    * @return an instance of a TableExporter
-   * @throws Exception
+   * @throws IOException if there is an error reading the label
    */
   public static TableExporter getTableExporter(FileAreaObservational fileArea,
-      ObjectProvider provider) throws Exception {
+      ObjectProvider provider) throws IOException {
     return new TableExporter(fileArea, provider);
   }
 
@@ -207,9 +233,11 @@ public class ExporterFactory {
    * @param tableObject the table object, binary, character, or delimited
    * @param dataFile the data file containing the table
    * @return a table reader for the table
-   * @throws Exception if there is an error reading the file
+   * @throws IOException if there is an error reading the data file
+   * @throws InvalidTableException if the table is not valid
    */
-  public static TableReader getTableReader(Object tableObject, File dataFile) throws Exception {
+  public static TableReader getTableReader(Object tableObject, File dataFile)
+      throws IOException, InvalidTableException {
     return getTableReader(tableObject, dataFile.toURI().toURL());
   }
 
@@ -219,9 +247,11 @@ public class ExporterFactory {
    * @param tableObject the table object, binary, character, or delimited
    * @param dataFile the data file containing the table
    * @return a table reader for the table
-   * @throws Exception if there is an error reading the file
+   * @throws IOException if there is an error reading the data file
+   * @throws InvalidTableException if the table is not valid
    */
-  public static TableReader getTableReader(Object tableObject, URL dataFile) throws Exception {
+  public static TableReader getTableReader(Object tableObject, URL dataFile)
+      throws IOException, InvalidTableException {
     return new TableReader(tableObject, dataFile, true);
   }
 
@@ -231,9 +261,11 @@ public class ExporterFactory {
    * @param tableObject the table object, binary, character, or delimited
    * @param dataFile the data file containing the table
    * @return a table reader for the table
-   * @throws Exception if there is an error reading the file
+   * @throws IOException if there is an error reading the data file
+   * @throws InvalidTableException if the table is not valid
    */
-  public static TableReader getRawTableReader(Object tableObject, File dataFile) throws Exception {
+  public static TableReader getRawTableReader(Object tableObject, File dataFile)
+      throws IOException, InvalidTableException {
     return getTableReader(tableObject, dataFile.toURI().toURL());
   }
 
@@ -243,10 +275,12 @@ public class ExporterFactory {
    * @param tableObject the table object, binary, character, or delimited
    * @param dataFile the data file containing the table
    * @return a table reader for the table
-   * @throws Exception if there is an error reading the file
+   * @throws IOException if there is an error reading the data file
+   * @throws InvalidTableException if the table is not valid
    */
   public static RawTableReader getRawTableReader(Object tableObject, URL dataFile,
-      DataObjectLocation location) throws Exception {
+      DataObjectLocation location)
+      throws IOException, InvalidTableException {
     return new RawTableReader(tableObject, dataFile, location, true);
   }
 }

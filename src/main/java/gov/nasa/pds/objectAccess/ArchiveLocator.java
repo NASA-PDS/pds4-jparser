@@ -30,9 +30,8 @@
 
 package gov.nasa.pds.objectAccess;
 
+import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -57,13 +56,10 @@ class ArchiveLocator {
   }
 
   public static String verifyFileExistsOnPlatform(String fname) throws FileNotFoundException {
-    try (FileReader reader = new FileReader(fname)) {
-      LOGGER.debug("Verified file exists: {}", fname);
-    } catch (FileNotFoundException e) {
+    File file = new File(fname);
+    if (!file.isFile() || !file.canRead()) {
       LOGGER.error("File does not exist: {}", fname);
-      throw e;
-    } catch (IOException e) {
-      LOGGER.warn("Could not close file {} after verifying it exists", fname, e);
+      throw new FileNotFoundException("File does not exist: " + fname);
     }
     return fname;
   }

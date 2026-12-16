@@ -61,7 +61,8 @@ public class RawTableReader extends TableReader {
    * @param label The label.
    * @param location The location of the table within the metadata definition
    * @param readEntireFile Set to 'true' to read in entire data file.
-   * @throws InvalidTableException if the table offset is null or the table is invalid
+   * @throws InvalidTableException if the table is invalid
+   * @throws NullPointerException if the table offset is null
    * @throws IOException if the data file cannot be read
    */
   public RawTableReader(Object table, URL dataFile, URL label, DataObjectLocation location,
@@ -80,7 +81,8 @@ public class RawTableReader extends TableReader {
    * @param location The location of the table within the metadata definition
    * @param readEntireFile Set to 'true' to read in entire data file.
    * @param keepQuotationsFlag Flag to optionally preserve the leading and trailing quotes.
-   * @throws InvalidTableException if the table offset is null or the table is invalid
+   * @throws InvalidTableException if the table is invalid
+   * @throws NullPointerException if the table offset is null
    * @throws IOException if the data file cannot be read
    */
   public RawTableReader(Object table, URL dataFile, URL label, DataObjectLocation location,
@@ -101,7 +103,8 @@ public class RawTableReader extends TableReader {
    * @param keepQuotationsFlag Flag to optionally preserve the leading and trailing quotes.
    * @param fileChannel file channel stream used for ByteWideFileAccessor
    * @param inputStream input stream of the file used for CSVReader
-   * @throws InvalidTableException if the table offset is null or the table is invalid
+   * @throws InvalidTableException if the table is invalid
+   * @throws NullPointerException if the table offset is null
    * @throws IOException if the data file cannot be read
    */
   public RawTableReader(Object table, URL dataFile, URL label, DataObjectLocation location,

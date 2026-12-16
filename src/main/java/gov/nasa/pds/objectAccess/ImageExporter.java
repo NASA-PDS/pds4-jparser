@@ -33,6 +33,7 @@ package gov.nasa.pds.objectAccess;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -58,9 +59,12 @@ public abstract class ImageExporter extends ObjectExporter {
    * @param label label file.
    * @param dataFile data file referenced by the given label
    *
-   * @throws Exception If there was an error parsing the label
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  public ImageExporter(File label, String dataFile) throws Exception {
+  public ImageExporter(File label, String dataFile) throws IOException, URISyntaxException, ParseException, LabelContentException {
     this(label.toURI().toURL(), dataFile);
   }
 
@@ -70,9 +74,12 @@ public abstract class ImageExporter extends ObjectExporter {
    * @param label label file url.
    * @param dataFile data file referenced by the given label
    *
-   * @throws Exception If there was an error parsing the label
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  public ImageExporter(URL label, String dataFile) throws Exception {
+  public ImageExporter(URL label, String dataFile) throws IOException, URISyntaxException, ParseException, LabelContentException {
     parseLabel(label, dataFile);
   }
 
@@ -83,9 +90,12 @@ public abstract class ImageExporter extends ObjectExporter {
    * @param fileAreaIndex The index of the File_Area_Observational element that contains the image
    *        to export.
    *
-   * @throws Exception If an error occurred parsing the label.
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  public ImageExporter(File label, int fileAreaIndex) throws Exception {
+  public ImageExporter(File label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     this(label.toURI().toURL(), fileAreaIndex);
   }
 
@@ -96,9 +106,12 @@ public abstract class ImageExporter extends ObjectExporter {
    * @param fileAreaIndex The index of the File_Area_Observational element that contains the image
    *        to export.
    *
-   * @throws Exception If an error occurred parsing the label.
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  public ImageExporter(URL label, int fileAreaIndex) throws Exception {
+  public ImageExporter(URL label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     super(label, fileAreaIndex);
     if (this.displaySettings == null) {
       this.displaySettings = new ArrayList<>();
@@ -119,7 +132,7 @@ public abstract class ImageExporter extends ObjectExporter {
   }
 
   @Override
-  protected void parseLabel(File label, int fileAreaIndex) throws Exception {
+  protected void parseLabel(File label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     parseLabel(label.toURI().toURL(), fileAreaIndex);
   }
 
@@ -130,10 +143,13 @@ public abstract class ImageExporter extends ObjectExporter {
    * @param fileAreaIndex The index of the File_Area_Observational element that contains the image
    *        to export.
    * 
-   * @throws Exception If an error occurred while parsing the label.
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
   @Override
-  protected void parseLabel(URL label, int fileAreaIndex) throws Exception {
+  protected void parseLabel(URL label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     parseLabel(label, "", fileAreaIndex);
   }
 
@@ -143,9 +159,12 @@ public abstract class ImageExporter extends ObjectExporter {
    * @param label The label file.
    * @param dataFile data file
    * 
-   * @throws Exception If an error occurred while parsing the label.
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  protected void parseLabel(File label, String dataFile) throws Exception {
+  protected void parseLabel(File label, String dataFile) throws IOException, URISyntaxException, ParseException, LabelContentException {
     parseLabel(label.toURI().toURL(), dataFile);
   }
 
@@ -156,13 +175,16 @@ public abstract class ImageExporter extends ObjectExporter {
    * @param dataFile The name of the data file of the File_Area_Observational element that contains
    *        the image to export.
    * 
-   * @throws Exception If an error occurred while parsing the label.
+   * @throws IOException if there is an error reading the label
+   * @throws URISyntaxException if the label location is not a valid URI
+   * @throws ParseException if the label cannot be parsed
+   * @throws LabelContentException if the label lacks the requested content
    */
-  protected void parseLabel(URL label, String dataFile) throws Exception {
+  protected void parseLabel(URL label, String dataFile) throws IOException, URISyntaxException, ParseException, LabelContentException {
     parseLabel(label, dataFile, -1);
   }
 
-  private void parseLabel(URL label, String dataFile, int fileAreaIndex) throws Exception {
+  private void parseLabel(URL label, String dataFile, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     boolean canRead = true;
     try {
       label.openStream().close();

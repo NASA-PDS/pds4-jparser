@@ -32,10 +32,12 @@ package gov.nasa.pds.label.object;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.net.URL;
 import com.opencsv.exceptions.CsvValidationException;
 import gov.nasa.arc.pds.xml.generated.ByteStream;
 import gov.nasa.pds.objectAccess.ExporterFactory;
+import gov.nasa.pds.objectAccess.InvalidTableException;
 import gov.nasa.pds.objectAccess.RawTableReader;
 import gov.nasa.pds.objectAccess.TableReader;
 
@@ -57,10 +59,11 @@ public class TableObject extends DataObject {
    * @param tableObject the table object describing the table
    * @param offset the offset of the table object within the data file
    * @param size the size of the table object, in bytes
-   * @throws Exception if there is any error accessing the table
+   * @throws IOException if there is an error accessing the data file
+   * @throws URISyntaxException if the data file location is not a valid URI
    */
   public TableObject(File parentDir, gov.nasa.arc.pds.xml.generated.File fileObject,
-      Object tableObject, long offset, long size, DataObjectLocation location) throws Exception {
+      Object tableObject, long offset, long size, DataObjectLocation location) throws IOException, URISyntaxException {
     this(parentDir.toURI().toURL(), fileObject, tableObject, offset, size, location);
   }
 
@@ -72,10 +75,11 @@ public class TableObject extends DataObject {
    * @param tableObject the table object describing the table
    * @param offset the offset of the table object within the data file
    * @param size the size of the table object, in bytes
-   * @throws Exception if there is any error accessing the table
+   * @throws IOException if there is an error accessing the data file
+   * @throws URISyntaxException if the data file location is not a valid URI
    */
   public TableObject(URL parentDir, gov.nasa.arc.pds.xml.generated.File fileObject,
-      Object tableObject, long offset, long size, DataObjectLocation location) throws Exception {
+      Object tableObject, long offset, long size, DataObjectLocation location) throws IOException, URISyntaxException {
     super(parentDir, fileObject, offset, size, location);
     this.tableObject = tableObject;
     this.tableReader = null;
@@ -89,7 +93,7 @@ public class TableObject extends DataObject {
    */
   @Deprecated
   public TableObject(File parentDir, gov.nasa.arc.pds.xml.generated.File fileObject,
-      Object tableObject, long offset, long size) throws Exception {
+      Object tableObject, long offset, long size) throws IOException, URISyntaxException {
     this(parentDir.toURI().toURL(), fileObject, tableObject, offset, size, null);
   }
 
@@ -98,7 +102,7 @@ public class TableObject extends DataObject {
    */
   @Deprecated
   public TableObject(URL parentDir, gov.nasa.arc.pds.xml.generated.File fileObject,
-      Object tableObject, long offset, long size) throws Exception {
+      Object tableObject, long offset, long size) throws IOException, URISyntaxException {
     this(parentDir, fileObject, tableObject, offset, size, null);
   }
 
@@ -106,9 +110,11 @@ public class TableObject extends DataObject {
    * Returns a table reader for this table.
    *
    * @return a table reader
-   * @throws Exception if there is an error creating the table reader
+   * @throws IOException if there is an error reading the data file
+   * @throws InvalidTableException if the table is not valid
    */
-  public TableReader getTableReader() throws Exception {
+  public TableReader getTableReader()
+      throws IOException, InvalidTableException {
     return ExporterFactory.getTableReader(tableObject, getDataFile());
   }
 
@@ -116,9 +122,11 @@ public class TableObject extends DataObject {
    * Returns a raw table reader for this table.
    *
    * @return a table reader
-   * @throws Exception if there is an error creating the table reader
+   * @throws IOException if there is an error reading the data file
+   * @throws InvalidTableException if the table is not valid
    */
-  public RawTableReader getRawTableReader() throws Exception {
+  public RawTableReader getRawTableReader()
+      throws IOException, InvalidTableException {
     // TODO update this with table index
     return ExporterFactory.getRawTableReader(tableObject, getDataFile(), dataObjectLocation);
   }
@@ -127,9 +135,10 @@ public class TableObject extends DataObject {
    * Gets the field descriptions for fields in the table.
    *
    * @return an array of field descriptions
-   * @throws Exception
+   * @throws IOException if there is an error reading the data file
+   * @throws InvalidTableException if the table is not valid
    */
-  public FieldDescription[] getFields() throws Exception {
+  public FieldDescription[] getFields() throws IOException, InvalidTableException {
     if (tableReader == null) {
       this.tableReader = getTableReader();
     }
@@ -141,9 +150,11 @@ public class TableObject extends DataObject {
    *
    * @return the next record, or null if no further records.
    * @throws IOException if there is an error reading from the data file
-   * @throws CsvValidationException
+   * @throws CsvValidationException if the record cannot be parsed
+   * @throws InvalidTableException if the table is not valid
    */
-  public TableRecord readNext() throws IOException, CsvValidationException, Exception {
+  public TableRecord readNext()
+      throws IOException, CsvValidationException, InvalidTableException {
     if (tableReader == null) {
       this.tableReader = getTableReader();
     }
@@ -156,9 +167,12 @@ public class TableObject extends DataObject {
    *
    * @param index the record index (1-relative)
    * @return an instance of <code>TableRecord</code>
-   * @throws Exception
+   * @throws IOException if there is an error reading the data file
+   * @throws CsvValidationException if the record cannot be parsed
+   * @throws InvalidTableException if the table is not valid
    */
-  public TableRecord getRecord(int index, boolean keepQuotationsFlag) throws Exception {
+  public TableRecord getRecord(int index, boolean keepQuotationsFlag)
+      throws IOException, CsvValidationException, InvalidTableException {
     if (tableReader == null) {
       this.tableReader = getTableReader();
     }

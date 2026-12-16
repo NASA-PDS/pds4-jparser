@@ -45,6 +45,7 @@ import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Iterator;
 import java.util.List;
@@ -111,11 +112,11 @@ public class TwoDImageExporter extends ImageExporter implements Exporter<Array2D
     super(fileArea, provider);
   }
 
-  TwoDImageExporter(File label, int fileAreaIndex) throws Exception {
+  TwoDImageExporter(File label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     this(label.toURI().toURL(), fileAreaIndex);
   }
 
-  TwoDImageExporter(URL label, int fileAreaIndex) throws Exception {
+  TwoDImageExporter(URL label, int fileAreaIndex) throws IOException, URISyntaxException, ParseException, LabelContentException {
     super(label, fileAreaIndex);
   }
 
@@ -190,8 +191,8 @@ public class TwoDImageExporter extends ImageExporter implements Exporter<Array2D
     if (exportType.equals("VICAR") || exportType.equalsIgnoreCase("PDS3")) {
       try {
         writeLabel(outputStream, getExportType());
-      } catch (Exception e) {
-        // Caught by method
+      } catch (IOException | LabelContentException e) {
+        logger.warn("Unable to write the " + getExportType() + " label", e);
       }
     }
     // ImageIO write
@@ -428,10 +429,10 @@ public class TwoDImageExporter extends ImageExporter implements Exporter<Array2D
           }
         }
       }
-    } catch (Exception e) {
+    } catch (IOException e) {
       String m = "EOF at byte number: " + countBytes + "inputFile: " + inputStream;
       logger.error(m, e);
-      throw new IOException(m);
+      throw new IOException(m, e);
     } finally {
       if (si != null) {
         try {
@@ -562,7 +563,7 @@ public class TwoDImageExporter extends ImageExporter implements Exporter<Array2D
   }
 
   private void writeLabel(OutputStream outputStream, String type)
-      throws AlreadyOpenException, IOException, Exception {
+      throws IOException, LabelContentException {
     if (type.equalsIgnoreCase("VICAR")) {
       VicarSystemLabelGenerator labelGenerator = new VicarSystemLabelGenerator();
       int cols = 0, rows = 0;
