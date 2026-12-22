@@ -1,5 +1,13 @@
 # Changelog
 
+## [release/4.1.1](https://github.com/NASA-PDS/pds4-jparser/tree/release/4.1.1) (2026-12-22)
+
+[Full Changelog](https://github.com/NASA-PDS/pds4-jparser/compare/v4.1.0...release/4.1.1)
+
+## [v4.1.0](https://github.com/NASA-PDS/pds4-jparser/tree/v4.1.0) (2026-12-21)
+
+[Full Changelog](https://github.com/NASA-PDS/pds4-jparser/compare/release/4.1.0...v4.1.0)
+
 ## [release/4.1.0](https://github.com/NASA-PDS/pds4-jparser/tree/release/4.1.0) (2026-12-15)
 
 [Full Changelog](https://github.com/NASA-PDS/pds4-jparser/compare/v4.0.2...release/4.1.0)
